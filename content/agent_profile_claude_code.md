@@ -19,6 +19,7 @@ og_description: "4% of all GitHub commits and climbing. Here's what developers l
 og_image: null
 
 metadata:
+  updated: "2026-07-10T00:00:00Z"
   template: article
   author: John Davenport
   category: AI Development
@@ -43,7 +44,7 @@ Claude Code is Anthropic's CLI agent, and it's the one I reach for when code qua
 
 **Updated July 10, 2026.** Two things changed since the April version of this review: the default model is now Opus 4.8 (May 28), with effort controls up to `/effort xhigh` and a Dynamic Workflows preview for parallel subagents. And the April 4 third-party harness ban was reversed: since June 15, third-party and SDK usage draws from your normal subscription limits again.
 
-The numbers are absurd. 4% of all public GitHub commits (~135K/day) as of March 2026, projected to hit 20%+ by year-end. Zero to #1 developer tool in eight months. Estimated $2.5B run-rate by early 2026, 18.9M MAU, 300K+ business customers.
+The numbers are absurd. 4% of all public GitHub commits (~135K/day) as of March 2026. Back then the projection was 20%+ by the end of 2026. Zero to #1 developer tool in eight months. Estimated $2.5B run-rate by early 2026, 18.9M MAU, 300K+ business customers.
 
 Around it: Agent Teams (multi-agent with worktree isolation), Code Review for PRs, a unified skills/commands system, and 1,000+ community MCP servers.
 

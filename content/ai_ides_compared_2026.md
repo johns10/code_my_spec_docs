@@ -19,6 +19,7 @@ og_description: "Cursor pivoted to Agents Window. Windsurf killed the $15 plan. 
 og_image: null
 
 metadata:
+  updated: "2026-07-10T00:00:00Z"
   template: article
   author: John Davenport
   category: AI Development

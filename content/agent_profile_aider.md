@@ -19,6 +19,7 @@ og_description: "The OG open-source coding agent. 50+ models, best git integrati
 og_image: null
 
 metadata:
+  updated: "2026-12-01T00:00:00Z"
   template: article
   author: John Davenport
   category: AI Development
@@ -138,11 +139,13 @@ The Polyglot leaderboard has become the de facto standard for evaluating coding 
 
 ## Recent Changes (2025-2026)
 
-- **v0.82.0** (April 14, 2026): GPT-4.1 mini/nano, Grok-3, new "patch" edit format, better architect mode compatibility.
-- **v0.81.0** (April 4, 2026): Quasar-alpha support (free on OpenRouter); stops retrying when providers report insufficient credits.
+**Updated December 1, 2026:** the release train stopped. PyPI shows nothing substantial since v0.86.0 (August 2025) plus one patch, v0.86.2, in February 2026, and the Polyglot leaderboard hasn't been refreshed for the current model generation. Aider still works (BYOK doesn't rot), but treat it as dormant: fine to keep using, hard to recommend starting on. OpenCode covers the same open-source ground and ships weekly.
 
-**Updated July 10, 2026:** the release train stopped. PyPI shows nothing substantial since v0.86.0 (August 2025) plus one February patch, and the Polyglot leaderboard hasn't been refreshed for the current model generation. Aider still works (BYOK doesn't rot), but treat it as dormant: fine to keep using, hard to recommend starting on. OpenCode covers the same open-source ground and ships weekly.
-- **v0.80.0** (March 31, 2026): OpenRouter OAuth, Scala support, external editor via Ctrl-X Ctrl-E.
+The last feature releases, for the record:
+
+- **v0.82.0** (April 14, 2025): GPT-4.1 mini/nano, Grok-3, new "patch" edit format, better architect mode compatibility.
+- **v0.81.0** (April 4, 2025): Quasar-alpha support (free on OpenRouter); stops retrying when providers report insufficient credits.
+- **v0.80.0** (March 31, 2025): OpenRouter OAuth, Scala support, external editor via Ctrl-X Ctrl-E.
 - **Model additions:** GPT-5.1/5.2, GPT-5-pro, Claude Sonnet 4/Opus 4 series, Gemini 2.5 Pro/Flash with thinking tokens, o3-pro.
 - **Prompt caching:** real cost savings on repeated context.
 - **Voice commands, image and web page inclusion:** been there for a while, still rare in competing CLIs.

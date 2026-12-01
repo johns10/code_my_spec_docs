@@ -19,6 +19,7 @@ og_description: "1,000 free Flash requests per day. Pro models went paid March 2
 og_image: null
 
 metadata:
+  updated: "2026-07-10T00:00:00Z"
   template: article
   author: John Davenport
   category: AI Development

@@ -19,6 +19,7 @@ og_description: "You don't need $20/mo for AI coding help. Gemini CLI is free. A
 og_image: null
 
 metadata:
+  updated: "2026-07-10T00:00:00Z"
   template: article
   author: John Davenport
   category: AI Development

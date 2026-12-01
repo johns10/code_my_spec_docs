@@ -19,6 +19,7 @@ og_description: "The incumbent AI coding tool evolved into a full agent system. 
 og_image: null
 
 metadata:
+  updated: "2026-07-10T00:00:00Z"
   template: article
   author: John Davenport
   category: AI Development

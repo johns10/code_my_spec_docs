@@ -19,6 +19,7 @@ og_description: "Six CLI coding agents head to head, updated July 2026: Claude C
 og_image: null
 
 metadata:
+  updated: "2026-07-10T00:00:00Z"
   template: article
   author: John Davenport
   category: AI Development

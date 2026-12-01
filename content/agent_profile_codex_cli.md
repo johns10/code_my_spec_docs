@@ -19,6 +19,7 @@ og_description: "Open source, Rust-native, and the DevOps community favorite. Co
 og_image: null
 
 metadata:
+  updated: "2026-07-10T00:00:00Z"
   template: article
   author: John Davenport
   category: AI Development
