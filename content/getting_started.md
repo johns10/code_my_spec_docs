@@ -13,7 +13,7 @@ publish_at: "2025-10-28T00:00:00Z"
 expires_at: null  # ISO 8601 datetime or null for never expires
 
 # SEO Metadata
-meta_title: Getting Started with CodeMySpec - Project Setup Guide
+meta_title: "Getting Started with CodeMySpec: Project Setup Guide"
 meta_description: Set up a Phoenix project on CodeMySpec in about 10 minutes. Install the server and plugin, sign in, and start the requirement loop.
 og_title: Getting Started with CodeMySpec
 og_description: Learn how to set up a new Phoenix project with CodeMySpec for AI-driven development
