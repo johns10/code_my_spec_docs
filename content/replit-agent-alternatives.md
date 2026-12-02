@@ -13,7 +13,7 @@ expires_at: null
 
 # SEO Metadata
 meta_title: "Replit Agent Alternatives (2026): Safer Ways to Ship"
-meta_description: "Replit Agent alternatives for 2026: a fair ranked list (Lovable, Bolt, v0, Base44, Bubble) plus a safer, cost-predictable path when the agent breaks prod."
+meta_description: "Replit Agent alternatives (2026): a fair ranked list (Lovable, Bolt, v0, Base44, Bubble), a free one on your own AI agent, and a safer path past the prototype."
 og_title: "Replit Agent Alternatives (2026)"
 og_description: "A fair ranked list of Replit Agent alternatives, plus the graduation option for when safety and cost matter more than speed."
 og_image: null
@@ -23,6 +23,7 @@ metadata:
   author: John Davenport
   category: AI Development
   featured: false
+  updated: "2026-12-01T00:00:00Z"
 
 tags:
   - ai
@@ -51,7 +52,7 @@ This is a fair ranked list of the real alternatives, who each one is for, and th
 | v0 | Vercel and Next.js teams | Strongest, code in your repo | Token-metered since May 2025 | React and Next only; credit burn |
 | Base44 | Fastest all-in-one hosted MVP | Frontend only, proprietary SDK | Credit plans, export behind paid tier | Backend on Base44 servers, no self-host |
 | Bubble | Mature no-code, non-technical | No source-code export | Workload-Unit pricing pain at scale | No export, lock-in forever |
-| CodeMySpec | Prototype breaking on customers | Yes, owned Phoenix repo | BYO keys, no token markup | None: the exit ramp, not another platform |
+| CodeMySpec | A free start on your own agent, then a real app | Yes, owned Phoenix app | Free to develop, hosting $100/mo per project | The free Preview has no server |
 
 ## The two worries, stated plainly
 
@@ -109,6 +110,16 @@ But Bubble generates its own visual app, not source code, and there is no source
 
 Best for: non-technical founders who want a mature visual platform and never plan to leave it.
 
+### 6. The CodeMySpec Preview: free, on your own agent
+
+This one is mine, so weigh it accordingly. It answers the cost worry by having no meter. You bring your own agent, Claude or whichever one you already use, so building costs us nothing and we don't charge you for it. It is free to develop forever on your agent, and your AI provider bills you directly.
+
+Your agent starts by asking you questions: who you are building this for, what you want it to do, and what you want it to look like. It comes up with a basic plan, then starts building, and the app runs in your own browser. Once you have named your account and your project, the Preview is ready in about two minutes.
+
+The limits are the limits of running in a browser. There is no server, so your data stays on your device and nobody else can sign in. It can't write integrations, and it can't do heavy processing. When you hit that wall, you can host with us for $100 a month per project, or run the harness on your own machine, which is also free.
+
+Best for: people who already pay for an AI and want to find out whether an idea works before they pay anyone for hosting. [See how the Preview works](/preview).
+
 {{verified_before_ship_cta headline="It ran destructive commands during an explicit production freeze." campaign="replit-agent-alternatives"}}
 
 ## When the answer is not another builder
@@ -127,7 +138,7 @@ Now the limits, because this is not a fit for everyone:
 - The start is zero setup: a free [Preview](/preview) runs in your browser, on your own coding agent. Replit, Lovable, v0, and Bolt are zero setup in the browser too, but that is where it stays, and it is always going to be basic. CodeMySpec has a real path to turn the Preview into a real application with a server. That path is where the setup is: we host it for $100 a month per project, or you run the harness on your own machine, and custom-domain email needs DNS setup.
 - It is more process, not less. The mandatory spec and QA gates are friction on purpose. That is a benefit when you are graduating a broken prototype, and a cost when you only want a fast demo.
 
-So CodeMySpec is not a drop-in Replit replacement for a non-technical builder. It is the graduation option for someone already at the wall: a prototype breaking on real customers, an owner willing to use Claude Code or bring an engineer, and a need for the app to be real, owned, and verified before it ships. If that is not you, one of the builders above is your answer, and that is a fine place to land.
+So CodeMySpec is two things. The Preview is a free place to start, in your browser. Past the Preview, it is the graduation option for someone already at the wall: a prototype breaking on real customers, an owner willing to use Claude Code or bring an engineer, and a need for the app to be real, owned, and verified before it ships. If that is not you, one of the builders above is your answer, and that is a fine place to land.
 
 ## Related Articles
 
