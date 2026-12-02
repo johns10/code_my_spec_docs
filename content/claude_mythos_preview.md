@@ -81,7 +81,7 @@ Nothing official. Based on current Opus 4.6 pricing ($5/$25 per M tokens), analy
 
 Here's my take: a better model raises the ceiling. It does not change the process.
 
-If Mythos delivers on the SWE-bench claims, every tool that uses Claude as a backbone (Claude Code, Cursor, Augment) gets a capability bump. Code generation quality improves. Reasoning over complex codebases improves. That's genuinely exciting.
+If Mythos delivers on the SWE-bench claims, every tool that uses Claude as a backbone (Claude Code, Cursor, Augment) gets a capability bump. Code generation quality improves. Reasoning over complex codebases improves. That's exciting.
 
 But the lessons from the last year still apply. The [harness matters more than the model](/blog/the-harness-layer). On SWE-bench Verified, the same model swings nearly 5 points depending on the scaffold wrapping it. A 93.9% model with a bad harness will still produce unmaintainable code. A good harness with Opus 4.6 already ships production software.
 

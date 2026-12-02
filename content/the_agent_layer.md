@@ -76,7 +76,7 @@ def agent_loop(user_prompt, tools, model):
 
 The model receives messages, decides whether to call a tool or respond with text. If it called a tool, the result gets appended to the conversation and the model is called again. Loop terminates when the model produces a plain text response with no tool calls.
 
-This pseudocode is not an oversimplification. Claude Code's architecture, what they internally call a ["single-threaded master loop"](https://blog.promptlayer.com/claude-code-behind-the-scenes-of-the-master-agent-loop/), genuinely works this way. One flat message history. No branching conversation threads. No multi-agent swarm. Just a while loop calling a model, executing tools, and feeding results back in.
+This pseudocode is not an oversimplification. Claude Code's architecture, what they internally call a ["single-threaded master loop"](https://blog.promptlayer.com/claude-code-behind-the-scenes-of-the-master-agent-loop/), works this way. One flat message history. No branching conversation threads. No multi-agent swarm. Just a while loop calling a model, executing tools, and feeding results back in.
 
 When you tell it "fix the failing tests in auth.ts," the agent runs the tests, reads the failures, reads the source, makes an edit, runs the tests again, and reports back. Six turns. Six model calls. Each turn, the model sees everything that came before and decides what to do next. No pre-planned sequence. No hardcoded workflow. The model chose each step based on what it learned from the previous step.
 
@@ -158,7 +158,7 @@ In mid-2025, the industry started calling this shift [context engineering](https
 
 ## Why the agent layer is necessary but not sufficient
 
-The agent layer gives a model the ability to act. Read code, make changes, run tests, iterate. This is genuinely powerful, the difference between a chatbot and a coding tool.
+The agent layer gives a model the ability to act. Read code, make changes, run tests, iterate. This is powerful, the difference between a chatbot and a coding tool.
 
 But think about what the agent loop does NOT do:
 

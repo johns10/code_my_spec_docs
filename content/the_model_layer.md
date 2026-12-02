@@ -70,7 +70,7 @@ Model:  ":"   (most probable next token)
 
 Every model in every coding tool works this way. Claude, GPT, Gemini, DeepSeek, Llama, Qwen. All next-token prediction under the hood. The differences are in how well they predict, how much context they can consider, and how they were trained.
 
-As Simon Willison puts it: "An LLM is a machine learning model that can complete a sentence of text." That's genuinely all it is. Everything else you see when you use these tools is built on top of that one capability.
+As Simon Willison puts it: "An LLM is a machine learning model that can complete a sentence of text." That's all it is. Everything else you see when you use these tools is built on top of that one capability.
 
 ### What the model does not do
 

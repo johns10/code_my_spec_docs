@@ -15,7 +15,7 @@ expires_at: null
 meta_title: "Spec Kit vs Kiro (2026): AWS IDE vs Open CLI"
 meta_description: "Spec Kit vs Kiro (2026): open agent-agnostic CLI vs AWS's integrated spec-first IDE with EARS and credit metering. Table, pricing, and which to choose."
 og_title: "Spec Kit vs Kiro: Which Spec-Driven Tool in 2026?"
-og_description: "GitHub Spec Kit is an open, portable CLI you bolt onto any agent. Kiro is AWS's integrated spec-first IDE with EARS and credit metering. Here's the honest comparison."
+og_description: "GitHub Spec Kit is an open, portable CLI you bolt onto any agent. Kiro is AWS's integrated spec-first IDE with EARS and credit metering. Here's the comparison."
 og_image: null
 
 metadata:
@@ -39,7 +39,7 @@ tags:
 
 Both GitHub Spec Kit and AWS Kiro put a specification at the center of AI coding instead of letting the agent free-associate from a chat prompt. That is where the resemblance ends. Spec Kit is an open, MIT-licensed CLI toolkit you bolt onto whatever agent you already use. Kiro is Amazon's integrated, spec-first IDE (and CLI) where the spec, the model, and the billing all live inside the AWS perimeter. If you are searching "spec kit vs kiro," the real decision is not "which one has specs." It is openness and portability versus an integrated, opinionated environment.
 
-I have read deeply on both and run spec-first workflows on real Phoenix apps. Here is the honest comparison.
+I have read deeply on both and run spec-first workflows on real Phoenix apps. Here is the comparison.
 
 {{nontechnical_founder_cta campaign="spec-kit-vs-kiro-intro"}}
 
@@ -71,7 +71,7 @@ Spec Kit is a methodology plus scaffolding: a Python CLI (`specify`) drops Markd
 
 ## Kiro: strengths and weaknesses
 
-**Strengths.** Kiro is one of the most genuinely spec-first tools shipping. The spec is the unit of work: it persists as editable repo artifacts rather than a throwaway chat plan, and `tasks.md` keeps requirement-to-task traceability so each task links back to a specific requirement. EARS notation (the Easy Approach to Requirements Syntax, developed by Alistair Mavin's team at Rolls-Royce around 2009) brings a battle-tested, vendor-neutral discipline to AI codegen, forcing testable, unambiguous phrasing like "WHEN a user submits a form with invalid data THE SYSTEM SHALL display validation errors next to the relevant fields." The gated requirements -> design -> tasks flow catches design mistakes before code is written, and the AWS-native scaffolding, GovCloud support, SSO, steering files, and Agent Hooks are real enterprise muscle. AWS has now named Kiro the successor to Amazon Q Developer, so it is the company's consolidated dev-AI bet.
+**Strengths.** Kiro is one of the most spec-first tools shipping. The spec is the unit of work: it persists as editable repo artifacts rather than a throwaway chat plan, and `tasks.md` keeps requirement-to-task traceability so each task links back to a specific requirement. EARS notation (the Easy Approach to Requirements Syntax, developed by Alistair Mavin's team at Rolls-Royce around 2009) brings a battle-tested, vendor-neutral discipline to AI codegen, forcing testable, unambiguous phrasing like "WHEN a user submits a form with invalid data THE SYSTEM SHALL display validation errors next to the relevant fields." The gated requirements -> design -> tasks flow catches design mistakes before code is written, and the AWS-native scaffolding, GovCloud support, SSO, steering files, and Agent Hooks are real enterprise muscle. AWS has now named Kiro the successor to Amazon Q Developer, so it is the company's consolidated dev-AI bet.
 
 **Weaknesses.** Pricing distrust dominates. The August 2025 split into "vibe requests" and "spec requests" (overage at $0.04 per vibe request, $0.20 per spec request) plus a metering bug that drained limits drew sustained backlash. On Hacker News, *kermatt* wrote: "Clear pricing makes it easy for you to control costs. Vibe pricing makes it easy for the vendor to maximize revenue." *ranie93* added: "Just give me dollar amounts, I feel like I'm paying these companies with vbucks at this point." The current single-credit model is the post-backlash simplification, but per-prompt metering with non-rolling credits remains the structural complaint. The other knock is overhead for small work. Independent comparisons note that for developers "who primarily do small edits and bug fixes, spec overhead isn't worth it," since Kiro writes three docs before touching code. And EARS is requirements-syntax discipline, not executable tests: it standardizes how requirements are phrased, but the acceptance criteria do not run.
 
@@ -79,9 +79,9 @@ Spec Kit is a methodology plus scaffolding: a Python CLI (`specify`) drops Markd
 
 **Choose Spec Kit if** you are starting greenfield, want to stay agent-agnostic, and refuse vendor lock-in. It is free, the specs are yours in plain Markdown, and you can run them through Copilot today and Claude Code tomorrow. It is the right call when you already have a coding agent you like and want spec-first structure layered on top, and when you want to avoid any per-prompt billing surface.
 
-**Choose Kiro if** you are an AWS-native or enterprise shop that wants one integrated tool, value a guided gated workflow over assembling your own, and are comfortable inside Bedrock. The EARS rigor and requirement-to-task traceability are genuinely good, the enterprise controls are there, and if you are migrating off Amazon Q Developer it is the sanctioned path. The trade you accept is the credit-metered economics and editor adoption.
+**Choose Kiro if** you are an AWS-native or enterprise shop that wants one integrated tool, value a guided gated workflow over assembling your own, and are comfortable inside Bedrock. The EARS rigor and requirement-to-task traceability are good, the enterprise controls are there, and if you are migrating off Amazon Q Developer it is the sanctioned path. The trade you accept is the credit-metered economics and editor adoption.
 
-The honest summary: Spec Kit trades guidance for freedom, Kiro trades freedom for an integrated, opinionated experience. Pick the constraint you can live with.
+The summary: Spec Kit trades guidance for freedom, Kiro trades freedom for an integrated, opinionated experience. Pick the constraint you can live with.
 
 {{portable_spec_cta shape="aside" headline="Spec Kit has no verification loop and Kiro's hooks stop at unit tests passing." sub="Neither one checks the running app, which is where the button either works or does not." body="CodeMySpec makes BDD scenarios a required gate, then a QA agent drives the real app in a browser and files issues." label="See what an enforced gate adds" campaign="spec-kit-vs-kiro"}}
 

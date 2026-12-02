@@ -15,7 +15,7 @@ expires_at: null
 meta_title: "Why Elixir Is the Best Language for LLMs"
 meta_description: "AutoCodeBench tested 20 languages: LLMs solve Elixir better than any other, and it is the top language for nearly every frontier model. Here is why."
 og_title: "Why Elixir Is the Best Language for LLMs"
-og_description: "On a 20-language benchmark, LLMs do their best work in Elixir. A look at the data, the reasons, the honest limits, and what to build with it."
+og_description: "On a 20-language benchmark, LLMs do their best work in Elixir. A look at the data, the reasons, the limits, and what to build with it."
 og_image: null
 
 metadata:
@@ -100,7 +100,7 @@ That transparency scales up to the module boundary too, which is the argument I 
 
 Valim's larger point is that these compound. Immutability lowers the context a model needs to be correct. Verified docs and long stability keep the training signal clean and current. Fast feedback and live introspection let an agent correct itself quickly when it does slip. Getting the first draft right and iterating well from there is the exact shape of agentic coding.
 
-## The honest limits
+## The limits
 
 I want you to trust this, so here is where the claim stops being airtight.
 

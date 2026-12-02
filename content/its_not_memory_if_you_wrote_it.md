@@ -61,7 +61,7 @@ Memory, the stuff that accumulates from interaction, comes in five distinguishab
 
 **4. [Retrieval / RAG](/blog/retrieval-rag-memory).** Embed everything, retrieve top-k by similarity at query time. The category academics love. Over-applied to coding, where most context isn't a search problem. Right tool for huge unstructured corpora. Wrong tool for "what's in this file right now."
 
-**5. [Graph / structured](/blog/graph-structured-memory).** Memory as nodes and relationships, navigated via traversal. Zep / Graphiti, mem0 graph mode, Karpathy's LLM-Wiki framing. The most architecturally ambitious category. Genuinely useful when the domain has explicit entities and relationships (banking, healthcare, support). Mostly vaporware in the coding-specific corner that exploded after Karpathy's April 4 gist.
+**5. [Graph / structured](/blog/graph-structured-memory).** Memory as nodes and relationships, navigated via traversal. Zep / Graphiti, mem0 graph mode, Karpathy's LLM-Wiki framing. The most architecturally ambitious category. Useful when the domain has explicit entities and relationships (banking, healthcare, support). Mostly vaporware in the coding-specific corner that exploded after Karpathy's April 4 gist.
 
 These are the five categories. Three is too coarse, collapsing transcript-derived into dedicated stores hides a real failure-mode difference. Six is dilution. Five with sharp boundaries is the right shape.
 
@@ -83,7 +83,7 @@ Three questions get you most of the way there:
 
 **2. Are your sessions long enough that you regularly hit context compaction?** If yes, add transcript-derived as a feeder. A `PreCompact` hook that dumps the session into a markdown file is a one-afternoon setup with a permanent payoff.
 
-**3. Do you have a search problem (large unstructured corpus, fuzzy queries) or a relationship problem (explicit entities and connections that matter)?** If neither, you don't need retrieval or graph. If a search problem and the corpus is genuinely large, retrieval pays off, tune it seriously. If a relationship problem and the schema is durable, graph pays off, but verify the schema fit before committing.
+**3. Do you have a search problem (large unstructured corpus, fuzzy queries) or a relationship problem (explicit entities and connections that matter)?** If neither, you don't need retrieval or graph. If a search problem and the corpus is large, retrieval pays off, tune it seriously. If a relationship problem and the schema is durable, graph pays off, but verify the schema fit before committing.
 
 Default order to consider: repo-native first. Add transcript-derived if sessions are long. Add dedicated memory stores only for cross-project preferences. Add retrieval only if you have a search problem. Add graph only if you have a relationship problem.
 

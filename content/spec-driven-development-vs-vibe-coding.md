@@ -41,7 +41,7 @@ I build with a spec-driven harness daily (CodeMySpec, which I make), so I have a
 
 The phrase comes from Andrej Karpathy, who described "fully giving in to the vibes" and forgetting the code even exists: you talk to the model, accept the diffs, and let the thing run. In practice it looks like a chat thread where you say "build me a signup form," then "no, make it a magic link," then "add rate limiting," and the agent keeps editing until the screen does what you wanted.
 
-It works because the model is genuinely good at producing plausible code fast. For small surfaces, plausible and correct are close enough that you ship before the gap matters.
+It works because the model is good at producing plausible code fast. For small surfaces, plausible and correct are close enough that you ship before the gap matters.
 
 The structural problem is where your intent lives. In vibe coding, the requirement never gets written down anywhere durable. It lives in the conversation history: a scrollback of half-formed asks, corrections, and reversals. That history is ephemeral. It falls out of the context window. It is not the same thing as the next session's history. And it is certainly not something a teammate, or future-you, can read to understand what the system is supposed to do. The code is the only artifact that survives, and the code only tells you what it does, never what it was supposed to do.
 
@@ -85,7 +85,7 @@ SDD earns its overhead the moment any of these is true:
 - **Correctness has a cost.** Auth, billing, data integrity, anything where a silent wrong behavior is expensive. You want acceptance criteria you can verify, not vibes you eyeballed.
 - **The codebase is large enough that no human holds it all.** Once the system exceeds what fits in your head and the model's context window, the spec is the only thing that does.
 
-The honest summary: vibe coding optimizes for speed to first working version; SDD optimizes for the total cost of owning the thing over time. Pick based on whether you have to own it.
+The summary: vibe coding optimizes for speed to first working version; SDD optimizes for the total cost of owning the thing over time. Pick based on whether you have to own it.
 
 | | Vibe coding | Spec-driven development |
 |---|---|---|

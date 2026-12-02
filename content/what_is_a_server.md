@@ -115,7 +115,7 @@ That gives you a map of where your money goes.
 
 > "Can this app run on a single VPS with Postgres instead of using separate services for hosting, database, and file storage?"
 
-Sometimes the answer is genuinely no - payment processing should always be Stripe or similar. But for many vibe-coded apps, the answer is yes, and you'll go from $50/month to $4.
+Sometimes the answer is no - payment processing should always be Stripe or similar. But for many vibe-coded apps, the answer is yes, and you'll go from $50/month to $4.
 
 ## If You're Still Here: What's Actually Inside My $4 Server
 

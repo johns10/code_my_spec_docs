@@ -80,7 +80,7 @@ The pieces map directly onto the four requirements above:
 
 And it is bring-your-own throughout: the specs and tests are files in your repo, the tests are ExUnit, and the plugins for Claude Code, Codex, and Google Antigravity (plus MCP for other compatible agents) serve the artifacts to your agent. Bring your own agent, your own model, your own keys. The harness adds no token markup.
 
-The honest framing: portability and repo-resident specs are table stakes in this space, and OpenSpec, Spec Kit, and others meet them too. The combination CodeMySpec rests on is the wedge: a mandatory BDD gate, built-in live verification, full lifecycle on one graph, and Phoenix-native depth that stack-generic tools structurally cannot match.
+The framing: portability and repo-resident specs are table stakes in this space, and OpenSpec, Spec Kit, and others meet them too. The combination CodeMySpec rests on is the wedge: a mandatory BDD gate, built-in live verification, full lifecycle on one graph, and Phoenix-native depth that stack-generic tools structurally cannot match.
 
 ## A note on the generic tools
 

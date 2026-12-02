@@ -77,7 +77,7 @@ But there are clues:
 - Code that uses API keys or secrets
 - Files in folders called `api`, `server`, `functions`, `routes`
 
-**The confusing part:** frameworks like Next.js blur the line on purpose. Some files run on the server. Some run on the client. Some run in both places. This is genuinely confusing and it trips up actual developers too, so don't feel dumb about it.
+**The confusing part:** frameworks like Next.js blur the line on purpose. Some files run on the server. Some run on the client. Some run in both places. This is confusing and it trips up actual developers too, so don't feel dumb about it.
 
 ## Why Your Data Leaked
 

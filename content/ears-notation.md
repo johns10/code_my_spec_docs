@@ -36,7 +36,7 @@ tags:
 
 EARS stands for Easy Approach to Requirements Syntax, a constrained way of writing requirements in plain English so they come out precise, testable, and free of the usual ambiguity. It is not a new tool or a framework. It is a set of five sentence templates that force you to name the trigger, the system, and the exact required behavior every time. It went quiet for years as an aerospace requirements technique, and it came roaring back in 2025 and 2026 because AI coding agents need unambiguous requirements, and EARS is one of the cleanest ways to write them.
 
-I build a spec-driven development harness, so I read many generated requirements docs. EARS is genuinely good at what it does. It is also narrower than the hype around it suggests. This explainer covers where EARS came from, the five patterns with a concrete example for each, why it resurfaced for AI coding, what it does well, what it does not do, and how it differs from BDD, which is the distinction that matters most if you are using requirements to drive code.
+I build a spec-driven development harness, so I read many generated requirements docs. EARS is good at what it does. It is also narrower than the hype around it suggests. This explainer covers where EARS came from, the five patterns with a concrete example for each, why it resurfaced for AI coding, what it does well, what it does not do, and how it differs from BDD, which is the distinction that matters most if you are using requirements to drive code.
 
 ## What EARS Is and Where It Came From
 
@@ -88,7 +88,7 @@ EARS is requirement syntax. It standardizes how a requirement is phrased. It is 
 
 EARS also says nothing about whether the requirement is correct, complete, or consistent with the rest of the system. It makes a requirement well-formed, not well-chosen. You can write a perfectly grammatical EARS requirement for the wrong behavior, and the syntax will not warn you.
 
-So the honest framing is: EARS is a high-quality way to write down what the system should do. Turning that into a guarantee that the system actually does it is a separate problem that EARS does not solve.
+So the framing is: EARS is a high-quality way to write down what the system should do. Turning that into a guarantee that the system actually does it is a separate problem that EARS does not solve.
 
 ## EARS vs BDD
 

@@ -247,7 +247,7 @@ The biggest design mistake is starting with a 500-line `SKILL.md` and trying to 
 
 ## A real example
 
-Here's a skill from my CodeMySpec marketing workflow. It scans Reddit for threads where my product's approach is genuinely relevant.
+Here's a skill from my CodeMySpec marketing workflow. It scans Reddit for threads where my product's approach is relevant.
 
 ```yaml
 ---
@@ -260,7 +260,7 @@ user-invocable: true
 
 ## What this does
 
-Browses r/ClaudeAI, r/vibecoding, r/elixir, and r/SaaS via the reddit MCP. Surfaces 3-7 threads where CodeMySpec's approach to AI-assisted development is genuinely relevant. Writes a lead file for each.
+Browses r/ClaudeAI, r/vibecoding, r/elixir, and r/SaaS via the reddit MCP. Surfaces 3-7 threads where CodeMySpec's approach to AI-assisted development is relevant. Writes a lead file for each.
 
 ## When to use it
 

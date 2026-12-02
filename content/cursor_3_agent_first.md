@@ -49,7 +49,7 @@ This is a philosophical shift. The team [said explicitly](https://cursor.com/blo
 
 The headline feature is running [up to 8 agents in parallel](https://devtoolpicks.com/blog/cursor-3-agents-window-review-2026) across isolated Git worktrees. You can have Agent A refactoring your auth module, Agent B writing tests, and Agent C fixing CSS, all at the same time, all visible in one sidebar.
 
-These agents run locally, in worktrees, in the cloud, or on remote SSH. And there's a seamless handoff between environments: start a task locally, push it to the cloud when you close your laptop, pull it back when you're ready to test. That's genuinely useful for longer-running tasks.
+These agents run locally, in worktrees, in the cloud, or on remote SSH. And there's a seamless handoff between environments: start a task locally, push it to the cloud when you close your laptop, pull it back when you're ready to test. That's useful for longer-running tasks.
 
 There's also a `/best-of-n` command that [runs the same task across multiple models in parallel](https://cursor.com/changelog/3-0), each in its own worktree, then compares outcomes. That's clever. Let Claude and GPT race on the same problem, pick the winner.
 

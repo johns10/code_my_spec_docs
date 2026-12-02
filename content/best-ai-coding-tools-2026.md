@@ -124,7 +124,7 @@ Full review: [Aider Review 2026](/blog/aider-review-2026).
 
 ### Gemini CLI: sunsetting into Antigravity
 
-Google announced June 18 that Gemini CLI stops serving free and consumer-plan users, with everyone pushed toward the new Antigravity CLI (default model Gemini 3.5 Flash). If you built habits on Gemini CLI's free tier, the migration is mandatory. Antigravity itself, the agent-first IDE platform Google relaunched at I/O in May, is genuinely interesting and free during preview, but this is the second time in four months Google has moved the ground under this tool's users. Plan accordingly.
+Google announced June 18 that Gemini CLI stops serving free and consumer-plan users, with everyone pushed toward the new Antigravity CLI (default model Gemini 3.5 Flash). If you built habits on Gemini CLI's free tier, the migration is mandatory. Antigravity itself, the agent-first IDE platform Google relaunched at I/O in May, is interesting and free during preview, but this is the second time in four months Google has moved the ground under this tool's users. Plan accordingly.
 
 Full review: [Gemini CLI Review 2026](/blog/gemini-cli-review-2026).
 
@@ -144,7 +144,7 @@ Cognition rebranded Windsurf to Devin Desktop in June, retired the Cascade agent
 
 ### Zed: the independent
 
-Zed remains what it's been all year: absurdly fast, genuinely independent, and increasingly the neutral ground where other agents plug in via the Agent Client Protocol. You can run Claude Code, Codex, or OpenCode inside Zed's agent panel. Token-based pricing is honest (free personal tier, Pro $10, Business $30) and the editor itself costs nothing. In a consolidation year, "nobody owns us and we implement the open protocol" is a feature.
+Zed remains what it's been all year: absurdly fast, independent, and increasingly the neutral ground where other agents plug in via the Agent Client Protocol. You can run Claude Code, Codex, or OpenCode inside Zed's agent panel. Token-based pricing is honest (free personal tier, Pro $10, Business $30) and the editor itself costs nothing. In a consolidation year, "nobody owns us and we implement the open protocol" is a feature.
 
 ### Kiro: AWS's spec-driven bet, now GA
 

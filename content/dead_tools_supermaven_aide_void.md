@@ -110,7 +110,7 @@ Open-source without sustained funding or a corporate sponsor doesn't keep up. "B
 - **GitHub Copilot:** Microsoft/GitHub distribution, enterprise relationships (even while gating signups)
 - **Zed:** Differentiated technology (Rust, GPUI), open source with venture backing
 
-Either massive corporate backing, pioneer advantage with community, or genuinely different technology. "Another VS Code fork with AI" is not a position.
+Either massive corporate backing, pioneer advantage with community, or different technology. "Another VS Code fork with AI" is not a position.
 
 {{portable_spec_cta shape="aside" headline="Supermaven got acquired, Aide sunsetted, and Void went quiet with 28K stars on a stale repo." sub="The tools churn, so the thing worth owning is the specification, not the editor." body="CodeMySpec keeps specs in your repo and enforces them through Claude Code, so a dead vendor costs you a tool and not your work." label="Keep your specs in the repo" campaign="dead-ai-coding-tools-supermaven-aide-void"}}
 

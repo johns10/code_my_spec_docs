@@ -93,7 +93,7 @@ Kiro has two modes. **Spec mode** is the structured three-document workflow, mea
 
 Credit where it's due. Kiro is one of the more legitimately spec-first tools in the field.
 
-- **Genuinely spec-first.** The spec is the unit of work and persists as reviewable repo artifacts, with requirement-to-task traceability built in.
+- **Spec-first.** The spec is the unit of work and persists as reviewable repo artifacts, with requirement-to-task traceability built in.
 - **EARS brings real discipline.** A battle-tested requirements standard producing testable, unambiguous acceptance criteria is a meaningful upgrade over freeform prompting.
 - **Catches mistakes early.** The gated requirements-design-tasks flow surfaces design problems before code is written.
 - **AWS-native and enterprise-ready.** GovCloud, SSO, org dashboards, first-class MCP, steering, and hooks.

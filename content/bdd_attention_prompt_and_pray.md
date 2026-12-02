@@ -71,7 +71,7 @@ This is where prompt and pray goes off the rails. I've lived through every versi
 - It ignores constraints I set 30 minutes ago. I told it explicitly we don't use Ecto changesets in this layer. An hour later it's full of changesets.
 - "Done" becomes meaningless. I ask if the feature is finished. It says yes. I run the app. Half of it doesn't work. I don't even know what it thought it was building anymore.
 
-The model isn't lying. It genuinely thinks it followed the instructions. From its perspective, it did.
+The model isn't lying. It thinks it followed the instructions. From its perspective, it did.
 
 ## Why it actually breaks
 

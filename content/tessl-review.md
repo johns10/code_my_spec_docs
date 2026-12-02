@@ -56,13 +56,13 @@ Podjarny's framing is "code-centric to spec-centric." In his words, "Being spec-
 
 The payoff, if it lands, is large. If the spec is canonical and the code is disposable, applications become language-agnostic. The vision post described apps "easily adapted from JavaScript to Python, iPhone to Android or browser to native app," because you would regenerate the code in a new target from the same spec. And the system would "continuously maintain the app, relying on tests from the spec to ensure the app doesn't break." This is spec-as-source in the fullest sense: you never touch the code again.
 
-This is genuinely different from everyone else. Kiro and GitHub Spec Kit are spec-first: you write specs, generate code once, then maintain the code by hand from then on. Tessl is the only major tool chasing spec-as-source, where the code stays disposable forever. On ambition, nobody is reaching higher.
+This is different from everyone else. Kiro and GitHub Spec Kit are spec-first: you write specs, generate code once, then maintain the code by hand from then on. Tessl is the only major tool chasing spec-as-source, where the code stays disposable forever. On ambition, nobody is reaching higher.
 
 ## What's actually shipped
 
 Here is where vision and product diverge. Tessl ships in two pieces, and only one of them is the engine the thesis depends on.
 
-**Tessl Spec Registry** launched in open beta on September 16, 2025. Think "npm for knowledge": a dependency system for versioned specification packages, holding (per Tessl) 10,000+ specs that describe how to use external libraries so agents stop hallucinating APIs and mixing up versions. By the January 29, 2026 repositioning, this became the **skills registry**: versioned, evaluated bundles of instructions, docs, and rules, installable via `tessl install`, publishable by teams, and run through both review evaluations (structure and best-practice checks) and task evaluations (real-world performance testing). This is the live, growing product, and it is genuinely useful. Versioned, evaluated skill packages beat a folder of ad-hoc markdown files.
+**Tessl Spec Registry** launched in open beta on September 16, 2025. Think "npm for knowledge": a dependency system for versioned specification packages, holding (per Tessl) 10,000+ specs that describe how to use external libraries so agents stop hallucinating APIs and mixing up versions. By the January 29, 2026 repositioning, this became the **skills registry**: versioned, evaluated bundles of instructions, docs, and rules, installable via `tessl install`, publishable by teams, and run through both review evaluations (structure and best-practice checks) and task evaluations (real-world performance testing). This is the live, growing product, and it is useful. Versioned, evaluated skill packages beat a folder of ad-hoc markdown files.
 
 **Tessl Framework** launched the same day in closed beta, and it is the actual spec-drives-code engine, the part the entire thesis rests on. Birgitta Böckeler, writing on Martin Fowler's site on October 15, 2025, got hands-on with it. Her findings:
 
@@ -98,7 +98,7 @@ Tessl earns real credit:
 
 - **The boldest thesis in the category.** Tessl named and evangelized "AI Native Development." It owns outsized mindshare in the spec-driven conversation, conference and podcast included.
 - **Founder credibility and capital.** Podjarny's Snyk track record plus $125M of runway buys hiring, patience, and enterprise trust that smaller projects cannot match.
-- **The registry is a genuinely good product.** Versioned, evaluated skill and spec packages, with review and task evals, are a real improvement over scattered markdown.
+- **The registry is a good product.** Versioned, evaluated skill and spec packages, with review and task evals, are a real improvement over scattered markdown.
 - **The governance angle is enterprise-saleable.** Security scanning, audit logs, and policy gating on agent skills target a CISO pain that pure dev tools ignore.
 - **MCP-native and agent-agnostic.** It sits above Claude Code, Cursor, Copilot, and Gemini rather than forcing you off them.
 
@@ -127,9 +127,9 @@ As a shipped product, the honest assessment is "truest vision, least-proven exec
 
 The verification difference is the one I care about most. Tessl's thesis leans on "tests from the spec" to keep regenerated code correct, but that machinery is still beta. CodeMySpec already runs a QA agent that boots the real app, drives a real browser, takes screenshots, and files issues by severity. Unit tests pass, BDD specs pass, and then the agent clicks the button and finds the bug anyway. Prompting is praying. Verification is a guarantee.
 
-The honest summary: Tessl is the maximalist pole of spec-driven development, with huge funding, the boldest spec-as-source vision, and a flagship engine still in beta while the company retreats toward registry and governance. CodeMySpec is the pragmatic inverse. Rather than make code disposable or build a centralized registry, it makes high-quality, mandatory specs an enforced contract that improves the agent the engineer already uses: repo-native, BYO-keys, Phoenix-deep. Where Tessl bets the company on a non-deterministic compiler, CodeMySpec keeps deterministic human-owned code and uses specs to raise its quality.
+The summary: Tessl is the maximalist pole of spec-driven development, with huge funding, the boldest spec-as-source vision, and a flagship engine still in beta while the company retreats toward registry and governance. CodeMySpec is the pragmatic inverse. Rather than make code disposable or build a centralized registry, it makes high-quality, mandatory specs an enforced contract that improves the agent the engineer already uses: repo-native, BYO-keys, Phoenix-deep. Where Tessl bets the company on a non-deterministic compiler, CodeMySpec keeps deterministic human-owned code and uses specs to raise its quality.
 
-If the spec-as-source bet pays off, Tessl will have built something genuinely new. Today it is a serious vision with a useful registry attached, and an engine you cannot yet run in production.
+If the spec-as-source bet pays off, Tessl will have built something new. Today it is a serious vision with a useful registry attached, and an engine you cannot yet run in production.
 
 ## Related Articles
 

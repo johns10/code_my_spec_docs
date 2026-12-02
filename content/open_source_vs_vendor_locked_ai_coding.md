@@ -37,7 +37,7 @@ tags:
 
 # Open Source vs Vendor-Locked AI Coding Tools: The Tradeoffs That Matter
 
-The open/closed question in AI coding isn't binary, and the honest answer is annoying: the most-loved tool (Claude Code, 46% in dev surveys) is fully closed, and the most-starred tool (OpenCode, 117K stars) is fully open. Pick your poison.
+The open/closed question in AI coding isn't binary, and the answer is annoying: the most-loved tool (Claude Code, 46% in dev surveys) is fully closed, and the most-starred tool (OpenCode, 117K stars) is fully open. Pick your poison.
 
 ## The Spectrum
 

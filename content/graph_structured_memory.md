@@ -91,15 +91,15 @@ Graph is most useful as a specialized layer for graph-shaped queries, with simpl
 
 {{repo_native_memory_cta shape="aside" headline="Graph rot is the most common failure mode: nobody updates the edges when the code changes." sub="Any memory a human has to maintain by hand eventually describes a codebase that no longer exists." body="CodeMySpec derives its context from the repo, so there is nothing separate to keep in sync." label="See context that cannot drift" campaign="graph-structured-memory"}}
 
-## The honest verdict
+## The verdict
 
 For coding work specifically, I haven't found a graph-based memory system that earns its complexity. The exception is Aider's repo map, which uses graph structure for retrieval scoring rather than as a memory store, a clever pattern that doesn't require maintaining a separate graph.
 
-For non-coding agents that genuinely have entity-relationship state worth tracking, customer-facing chatbots in banking, healthcare, support, Graphiti is the strongest tool I've seen. The bi-temporal model is the differentiator: it doesn't just remember what's true, it remembers when each thing became true and when each thing was learned.
+For non-coding agents that have entity-relationship state worth tracking, customer-facing chatbots in banking, healthcare, support, Graphiti is the strongest tool I've seen. The bi-temporal model is the differentiator: it doesn't just remember what's true, it remembers when each thing became true and when each thing was learned.
 
 For the broader "self-evolving knowledge base" category that exploded after Karpathy's gist: most of it is vaporware. The best implementations are essentially Karpathy's three operations productized in slightly different ways. The Lint operation is the most under-appreciated piece, most products implement Ingest and Query and skip the operation that catches contradictions and stale claims. That's why most graphs rot.
 
-If you're tempted by graph-based memory, ask yourself: is your domain genuinely graph-shaped, or do you like graph databases? The honest answer determines whether this category is the right shape for you.
+If you're tempted by graph-based memory, ask yourself: is your domain graph-shaped, or do you like graph databases? The answer determines whether this category is the right shape for you.
 
 This is the last category post. The next post is the flagship, a synthesis that makes the case for one of these categories as the boring, durable, winning answer for coding specifically. If you've been reading along, you can probably guess which one. The argument is sharper than the guess implies.
 

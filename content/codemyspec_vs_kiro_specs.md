@@ -83,7 +83,7 @@ Kiro's not slowing down. The question isn't whether Kiro survives, it's what pro
 
 The spec-first approach has real fans:
 
-> "I was genuinely impressed by Kiro. Its Spec mode is exactly how I think large, single-purpose tasks should be orchestrated, with clean, well-scoped specs driving the whole flow... This actually feels like engineering, not fighting the tool." (u/Pitiful_Guess7262, r/ChatGPTCoding)
+> "I was impressed by Kiro. Its Spec mode is exactly how I think large, single-purpose tasks should be orchestrated, with clean, well-scoped specs driving the whole flow... This actually feels like engineering, not fighting the tool." (u/Pitiful_Guess7262, r/ChatGPTCoding)
 
 The overhead is also real:
 

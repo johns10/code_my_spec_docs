@@ -97,7 +97,7 @@ Retrieval is most useful as a *fallback* when other categories can't cover the c
 
 {{repo_native_memory_cta shape="aside" headline="RAG turns a definite question about your codebase into a probabilistic one." sub="The context a coding agent is missing is not similar text, it is a written definition of done." body="CodeMySpec keeps that definition in your repo as executable specs, and the work is gated when the code stops matching them." label="Read how the spec gate works" campaign="retrieval-rag-memory"}}
 
-## The honest verdict
+## The verdict
 
 RAG is over-applied to coding and the right tool for general-purpose document-search use cases.
 

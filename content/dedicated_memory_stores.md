@@ -99,7 +99,7 @@ If you're using these for coding work:
 
 {{repo_native_memory_cta shape="aside" headline="An independent evaluation found raw ChromaDB beat every mode MemPalace layers on top of it." sub="Which is why coding work keeps returning to files that live in the repo and get reviewed like code." body="CodeMySpec puts the specs in your repo and makes them a build gate, so the agent reads a target instead of recalling one." label="Make the spec the gate" campaign="dedicated-memory-stores"}}
 
-## The honest verdict
+## The verdict
 
 For non-coding agents, customer-facing chatbots, personal assistants, SaaS products that learn user preferences, dedicated memory stores are real infrastructure. mem0 and Letta are the strongest OSS options.
 

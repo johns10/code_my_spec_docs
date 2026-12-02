@@ -36,13 +36,13 @@ tags:
 
 # Why AI-Built Apps Break in Production (2026)
 
-The full-stack AI app builders (Lovable, Replit, Base44, Bolt, v0) are genuinely good at one thing: turning a sentence into a working prototype in minutes. I am not here to dunk on that. It is real, and it is a big deal.
+The full-stack AI app builders (Lovable, Replit, Base44, Bolt, v0) are good at one thing: turning a sentence into a working prototype in minutes. I am not here to dunk on that. It is real, and it is a big deal.
 
 The problem shows up later, at the moment the prototype meets actual customers. That is the graduation wall, and the whole category hits it for the same structural reasons: the tools optimized for shipping a demo, not for the parts that decide whether software survives contact with real users. Here is the honest version of what breaks, with sources, and what production-ready actually takes.
 
 ## The prototype is the easy 80%
 
-Building a clickable app that works in a happy-path demo has genuinely gotten easy. Building software that holds customer data without leaking it, keeps running when you change it, costs a predictable amount to maintain, and that you actually own, has not. The AI builders collapsed the first job to minutes and left the second job roughly where it was.
+Building a clickable app that works in a happy-path demo has gotten easy. Building software that holds customer data without leaking it, keeps running when you change it, costs a predictable amount to maintain, and that you actually own, has not. The AI builders collapsed the first job to minutes and left the second job roughly where it was.
 
 So the failure pattern is consistent: founders get traction on a vibe-coded MVP, then discover the gap between "it demos" and "it ships" the hard way. Here are the five ways that gap shows up.
 

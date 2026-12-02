@@ -108,7 +108,7 @@ Here's what makes a skill more than a prompt: it structures an entire workflow w
 2. Reads the lead file to get the thread link, summary, and angle
 3. Fetches the full Reddit thread and top comments via MCP
 4. Analyzes the room, what's the dominant sentiment, what's getting upvoted
-5. Searches CodeMySpec content for genuinely relevant articles
+5. Searches CodeMySpec content for relevant articles
 6. Drafts a comment following specific tone rules (no bold headers, no links, no "I built a system that...")
 7. Outputs in a structured format: thread summary, angle, research, room vibe, draft
 

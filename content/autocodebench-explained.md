@@ -54,7 +54,7 @@ The first is saturation. HumanEval and MBPP, the benchmarks everyone quoted for 
 
 The second is the multilingual problem. Most attempts to test more than one language took an existing English-and-Python benchmark and translated the problems into other languages. Translation introduces its own errors, and it tends to produce problems that feel like Python wearing a Rust costume rather than idiomatic Rust. You end up measuring translation quality as much as coding ability.
 
-AutoCodeBench set out to fix both: harder problems, and genuinely multilingual ones, without an army of human annotators writing and checking thousands of questions by hand.
+AutoCodeBench set out to fix both: harder problems, and multilingual ones, without an army of human annotators writing and checking thousands of questions by hand.
 
 ## How the problems get made: AutoCodeGen
 

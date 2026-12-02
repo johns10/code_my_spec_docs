@@ -67,7 +67,7 @@ If neither of those is a dealbreaker for you, Replit Agent is a strong choice an
 
 ## The ranked alternatives
 
-I have ranked these by how well they answer the specific Replit worries (safety posture and cost predictability) while staying in the same describe-it-and-ship category. Every one of them is a genuinely good tool for the right person.
+I have ranked these by how well they answer the specific Replit worries (safety posture and cost predictability) while staying in the same describe-it-and-ship category. Every one of them is a good tool for the right person.
 
 ### 1. Lovable: the best ownership story in the category
 
@@ -95,7 +95,7 @@ Best for: teams already in the Vercel and Next.js ecosystem who want code in the
 
 ### 4. Base44: fastest all-in-one, weakest ownership
 
-Base44 (acquired by Wix in June 2025) is the fastest text-to-app experience in several head-to-heads, with frontend, backend, database, auth, and hosting handled automatically. For a zero-config hosted MVP, it is genuinely impressive.
+Base44 (acquired by Wix in June 2025) is the fastest text-to-app experience in several head-to-heads, with frontend, backend, database, auth, and hosting handled automatically. For a zero-config hosted MVP, it is impressive.
 
 The trade is ownership. Even on paid tiers you export only the frontend; the backend stays inside a proprietary SDK on Base44's servers, with no self-host. If portability is the reason you are leaving Replit, Base44 moves you in the wrong direction. See [base44-alternatives](/blog/base44-alternatives).
 
@@ -121,7 +121,7 @@ It builds a real, full-stack Phoenix application (auth, an Ecto database, LiveVi
 
 On cost, CodeMySpec is bring-your-own agent, model, and keys, with no token markup. It runs inside your own coding agent with your own keys, so there is no per-token resale meter to surprise you. That directly addresses the second Replit worry.
 
-Now the honest limits, because this is not a fit for everyone:
+Now the limits, because this is not a fit for everyone:
 
 - It is Elixir and Phoenix only. If you need React, Next, or general web output, this is disqualifying and you should pick one of the builders above.
 - It requires a coding agent (Claude Code is the flagship, with Codex and Google Antigravity plugins too) plus MCP servers behind OAuth plus a local harness, and the custom-domain email feature needs DNS setup. Replit, Lovable, v0, and Bolt are zero-setup and in-browser. CodeMySpec is the opposite of one-click.

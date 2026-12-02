@@ -120,7 +120,7 @@ That last point is the old 5GL and BDD critique resurfacing: the bet that if you
 
 ## Is it true spec-driven development?
 
-Partially, and the distinction matters. Spec Kit is genuinely spec-first in intent. Its philosophy doc makes the strongest possible claim, and that puts it ahead of tools that merely bolt a planning step onto chat.
+Partially, and the distinction matters. Spec Kit is spec-first in intent. Its philosophy doc makes the strongest possible claim, and that puts it ahead of tools that merely bolt a planning step onto chat.
 
 In practice, though, it is closer to **spec-first scaffolding than generative SDD**. The specs are prose Markdown, not a formal or executable artifact, so "executable specification" is aspirational: the agent interprets prose, the results are non-deterministic, and no verification loop proves the code conforms to the spec. The spec drives the *first* generation, then drifts: its authority over the code afterward is conventional, not enforced. The "change the spec, regenerate the code" promise is the weakest part in field reports, and iteration and legacy work are where users say it breaks down.
 

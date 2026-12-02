@@ -37,7 +37,7 @@ tags:
 
 # Agent OS Review (2026): Standards-First AI Coding from Builder Methods
 
-Most tools in the spec-driven development space start from a blank spec and work toward code. Agent OS starts from your code and works backward to your standards. That single inversion explains both what Agent OS is genuinely good at and what it deliberately is not.
+Most tools in the spec-driven development space start from a blank spec and work toward code. Agent OS starts from your code and works backward to your standards. That single inversion explains both what Agent OS is good at and what it deliberately is not.
 
 Agent OS is a free, MIT-licensed, stack-neutral system from Brian Casel's Builder Methods. It extracts the coding conventions already living in your codebase, indexes them, and injects the relevant ones into your AI coding agent's context. The repo tagline calls it "a system for injecting your codebase standards and writing better specs for spec-driven development." The v3 marketing line is simpler: "Agents that build the way you would."
 
@@ -83,7 +83,7 @@ I think v3 is a defensible scoping decision, since it stops duplicating what fro
 
 ## Strengths
 
-- **Strongest at the standards problem.** Reverse-engineering conventions from a brownfield codebase is genuinely differentiated. If your pain is that your agent keeps reinventing conventions and writing code that does not match house style, Discover is the most direct fix I have seen.
+- **Strongest at the standards problem.** Reverse-engineering conventions from a brownfield codebase is differentiated. If your pain is that your agent keeps reinventing conventions and writing code that does not match house style, Discover is the most direct fix I have seen.
 - **Context-efficient injection.** Index-driven, relevance-scoped injection (plus Claude Skills) keeps prompts lean instead of bloating every call with a monolithic rules file.
 - **Lean and transparent.** All artifacts are readable markdown and yaml in your repo. No lock-in, no runtime, MIT-licensed.
 - **Truly stack-neutral and BYO-agent, BYO-model, BYO-keys.**
@@ -124,7 +124,7 @@ In CodeMySpec, the **rules and standards layer is subordinate to a mandatory BDD
 | Agent lock-in | None (Claude Code optimized; degrades elsewhere) | None (BYO keys; plugins for Claude Code, Codex, Antigravity); no token markup |
 | Pricing | Free, MIT (+ paid workshops) | Build free; Operate & Grow $100/mo per user |
 
-The fair framing is not "CMS does standards better." Agent OS's Discover is a genuinely strong capability that CMS does not foreground, and the two share the bring-your-own-key, no-markup, repo-resident philosophy. These are **different jobs.** Agent OS is a standards-injection layer that makes your agent write more like you. CodeMySpec is a spec-gated, full-lifecycle harness that makes a behavioral spec mandatory and verifies the result against it. If you want to learn how the gated-spec model works in practice, [CodeMySpec](/developers) is built around exactly that contract. Agent OS injects standards and hopes the agent follows them; CMS makes the spec the gate.
+The fair framing is not "CMS does standards better." Agent OS's Discover is a strong capability that CMS does not foreground, and the two share the bring-your-own-key, no-markup, repo-resident philosophy. These are **different jobs.** Agent OS is a standards-injection layer that makes your agent write more like you. CodeMySpec is a spec-gated, full-lifecycle harness that makes a behavioral spec mandatory and verifies the result against it. If you want to learn how the gated-spec model works in practice, [CodeMySpec](/developers) is built around exactly that contract. Agent OS injects standards and hopes the agent follows them; CMS makes the spec the gate.
 
 ## Related Articles
 
