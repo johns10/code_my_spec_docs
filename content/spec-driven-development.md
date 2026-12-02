@@ -96,7 +96,7 @@ Here are the seven tools most worth knowing, on the dimensions that actually dis
 
 | Tool | Maker | Category | Spec format | Enforcement / gate | Verification | Agent/IDE lock-in | Pricing | Community |
 |---|---|---|---|---|---|---|---|---|
-| **CodeMySpec** | J. Davenport | Full-lifecycle harness (Layer 1) | BDD scenarios (Spex) + module specs on a requirement graph | **Mandatory BDD gate** | **Live browser QA + generated tests** | None (any agent, BYO model/keys) | Build free; Operate & Grow $100/mo per user | Emerging |
+| **CodeMySpec** | J. Davenport | Full-lifecycle harness (Layer 1) | BDD scenarios (Spex) + module specs on a requirement graph | **Mandatory BDD gate** | **Live browser QA + generated tests** | None (any agent, BYO model/keys) | Build free; hosting $100/mo per project | Emerging |
 | **GitHub Spec Kit** | GitHub/MS | Spec-first scaffolding | Prose markdown (spec/plan/tasks.md) | None (convention) | None | None (~30 agents) | Free, MIT | [![GitHub stars](https://img.shields.io/github/stars/github/spec-kit?style=flat&label=stars&color=e25515)](https://github.com/github/spec-kit) |
 | **Kiro** | AWS | Spec-first IDE | EARS (requirements/design/tasks.md) | Review-gated, not enforced | Agent Hooks (tests) | Kiro IDE/CLI, Claude via Bedrock | Metered credits w/ markup | Closed |
 | **Tessl** | Tessl (Podjarny) | Spec-as-source (aspirational) | Spec regenerates code (beta, JS-only, non-deterministic) | n/a (pre-product) | n/a | Platform/registry | Closed beta | Closed beta |

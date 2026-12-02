@@ -100,7 +100,7 @@ This page is for two groups.
 
 **Phoenix agencies and consultancies** delivering client Elixir work, who need the architecture (the context graph), the behavioral contract (BDD specs), and the proof (generated ExUnit tests plus live-app QA) to be consistent and enforced across projects and engineers, not dependent on whoever happened to write the prompt.
 
-If that is you, the bet is simple: an enforced, verified, Phoenix-native harness closes exactly the gaps a stack-neutral SDD tool leaves open on Elixir. The Build harness is free, including the content engine (Operate & Grow is $100/mo per user, if you want the hosted layer for email, chat, and content). I'd rather you run it on a real feature and tell me where it falls short than take my word for it.
+If that is you, the bet is simple: an enforced, verified, Phoenix-native harness closes exactly the gaps a stack-neutral SDD tool leaves open on Elixir. The Build harness is free, including the content engine (hosting is $100 a month per project). I'd rather you run it on a real feature and tell me where it falls short than take my word for it.
 
 ## Related Articles
 
