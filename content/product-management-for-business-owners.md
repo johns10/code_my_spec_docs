@@ -35,14 +35,14 @@ tags:
 **TL;DR:** AI builds exactly what you tell it, very fast. If what you tell it is vague, you don't get nothing. You get the wrong thing, quickly, and it looks finished. Product management is the job of deciding what to tell it: who it's for, the path your customer takes from start to finish, what done looks like at each step, and what you're leaving out. This is the full 28-minute course, with every graphic from it.
 
 <figure>
-<video controls playsinline preload="none" width="1920" height="1080" poster="https://images.codemyspec.com/pm-full-course-poster.jpg" style="width:100%;height:auto;aspect-ratio:16/9;background:#191813">
+<video controls playsinline preload="none" width="1920" height="1080" class="w-full h-auto" poster="https://images.codemyspec.com/pm-full-course-poster.jpg">
 <source src="https://images.codemyspec.com/pm-full-course.mp4" type="video/mp4" />
 Your browser cannot play this video.
 </video>
 <figcaption>The full course, 28 minutes.</figcaption>
 </figure>
 
-## In this post
+<h2 id="in-this-post">In this post</h2>
 
 - [What does AI do with a vague request?](#what-does-ai-do-with-a-vague-request)
 - [What is product management, and what isn't it?](#what-is-product-management-and-what-isnt-it)
@@ -58,7 +58,7 @@ Your browser cannot play this video.
 - [FAQ](#faq)
 - [Sources and caveats](#sources-and-caveats)
 
-## What does AI do with a vague request?
+<h2 id="what-does-ai-do-with-a-vague-request">What does AI do with a vague request?</h2>
 
 It builds the wrong thing, fast, and it looks finished. You walk into a restaurant and say, I want food. How much confidence do you have that something is going to come out of the kitchen that you're going to like?
 
@@ -68,7 +68,7 @@ Chicken, not too spicy, no nuts, for two. That's the order. That's what you owe 
 
 I run into this on my own work. I do a lot of night shifts: I sit down with the model, line up a bunch of work, tell it to do it, and go to sleep. Very frequently I wake up to working code, new features and fixed bugs. But when the system isn't forcing the work or checking it, I wake up to nothing, and a very confident report of everything it accomplished, even though it's all total bull crap. If you don't have a system that forces the model to work and verifies what it did, you're probably not going to get a very good result.
 
-## What is product management, and what isn't it?
+<h2 id="what-is-product-management-and-what-isnt-it">What is product management, and what isn't it?</h2>
 
 Product management is deciding what gets built and why. It is not when (that's project management) and it is not how (that's the builder, a person or an AI).
 
@@ -76,7 +76,7 @@ Product management is deciding what gets built and why. It is not when (that's p
 
 You would never hire a contractor and say, build me a house. If you don't do the product job, the coder is going to do it for you, and you're going to end up with a prototype, and you're never going to move beyond that.
 
-## Who is the software for?
+<h2 id="who-is-the-software-for">Who is the software for?</h2>
 
 One real person, not "small businesses." Talk to them about their life, not your idea, and about the last time the problem happened, not what they would hypothetically do.
 
@@ -94,7 +94,7 @@ I learned this the expensive way. In the early days of ChatGPT and Whisper I bui
 
 Even a good signal isn't a mandate. My best Reddit post ever got me two inbound leads, an SEO job with more money attached and my first CodeMySpec customer. I took both. That was the wrong move. I wasn't the guy for the SEO work, and I spread myself too thin. Just because somebody pays you for something doesn't mean that's your business.
 
-## What do your customers do about the problem today?
+<h2 id="what-do-your-customers-do-about-the-problem-today">What do your customers do about the problem today?</h2>
 
 Whatever they do today is your real competitor, and it's often a spreadsheet, a phone call or a whiteboard.
 
@@ -110,7 +110,7 @@ A real need and a real customer are not enough. Someone has to pay.
 
 Then there's the gap between what people ask for and what they need. A customer once asked me for demo.myapp.com. If I'd built it, it would have been a fourth copy of an app that doesn't do anything useful. What he really wanted was demo data in his own application so he could show it to his customers. The only way I got there was by asking pointy questions.
 
-## What is a customer journey?
+<h2 id="what-is-a-customer-journey">What is a customer journey?</h2>
 
 It's the path your customer takes from start to finish: asks for a quote, gets measured, approves, pays, gets the install. Each step says who does it, what they do, and how you'd know it's done.
 
@@ -124,7 +124,7 @@ To go deeper on one step, use the four cards: a story (yellow), a rule (blue), a
 
 Every red card you answer now is a mistake you won't be forced to clean up in your code later. Stories force you into detail, and once they've done that, you can mostly throw them on the floor. The path your customer takes is what you keep.
 
-## How do you build less?
+<h2 id="how-do-you-build-less">How do you build less?</h2>
 
 Ask four things before building anything: does it need to exist, do you already have something that does it, can you get it off the shelf, and only then, what is the smallest version that works.
 
@@ -142,7 +142,7 @@ And say no. I came up with a prototype in about an hour on a call with some busi
 
 ![One bet and everything else crossed out](https://images.codemyspec.com/pm-one-bet.webp)
 
-## What does getting grilled first look like?
+<h2 id="what-does-getting-grilled-first-look-like">What does getting grilled first look like?</h2>
 
 Before the AI writes a line, you make it interview you, relentlessly, until nothing is silently assumed. It looks up the facts. You make the decisions.
 
@@ -150,7 +150,7 @@ Before the AI writes a line, you make it interview you, relentlessly, until noth
 
 This one comes from grill-me, by Matt Pocock. Without it, the model is going to paper over what it thinks you want, using statistics, and give you what falls in the statistical middle instead of what you want. The tools won't ask. You have to make them.
 
-## How do you make it prove the work is done?
+<h2 id="how-do-you-make-it-prove-the-work-is-done">How do you make it prove the work is done?</h2>
 
 After the grill, ask how it's going to prove the result is correct. First a plan to get the work done, then a plan to verify it, run before it tells you it's done.
 
@@ -158,7 +158,7 @@ After the grill, ask how it's going to prove the result is correct. First a plan
 
 Ask it for a script, an equation, or a checklist of things to look at. Whatever proves the result is right, get that first. Coming up with the verification method is more important than asking the model to do the work, because you can use it over and over again. If you don't understand what you want, how are you going to know whether you got it or not?
 
-## What happens when nobody answers these questions?
+<h2 id="what-happens-when-nobody-answers-these-questions">What happens when nobody answers these questions?</h2>
 
 Money disappears. The proof is old and expensive.
 
@@ -180,7 +180,7 @@ And with AI the stakes are the same. A Carnegie Mellon study found coding agents
 
 A couple of conversations with customers and some more critical thinking would have saved $100 million.
 
-## What are the six questions to answer before anything gets built?
+<h2 id="what-are-the-six-questions-to-answer-before-anything-gets-built">What are the six questions to answer before anything gets built?</h2>
 
 Who is it for, what is their problem, what do they do about it today, what is their path start to finish, what is the thinnest version, and how much is it worth before you stop?
 
@@ -188,7 +188,7 @@ Who is it for, what is their problem, what do they do about it today, what is th
 
 If you can answer those, you're ahead of most people typing "build me a customer portal" into a box. Getting good at building with AI isn't about complicated prompts, more skills and plugins, or more integrations. It's understanding yourself and understanding the people around you.
 
-## How does CodeMySpec run this?
+<h2 id="how-does-codemyspec-run-this">How does CodeMySpec run this?</h2>
 
 You show up twice: once to describe the path, and once to say yes. The agents do the work between those two visits.
 
@@ -208,7 +208,7 @@ Then you watch your customer finish: a recorded demo of the whole path. You appr
 
 If you want your own agent connected to a system that checks its work, [connect it here](https://codemyspec.com/connect?utm_source=blog&utm_medium=content&utm_campaign=product-management).
 
-## FAQ
+<h2 id="faq">FAQ</h2>
 
 **Is this the same as project management?**
 No. Project management is when and who. Product management is what and why. The builder, a person or an AI, handles how.
@@ -231,7 +231,7 @@ Ask for the check before the work: a script, an equation or a checklist that pro
 **Is Dana a real customer?**
 No. Dana is an invented example for the course. The stories about my own mistakes are real.
 
-## Sources and caveats
+<h2 id="sources-and-caveats">Sources and caveats</h2>
 
 - Healthcare.gov spend, about $840 million across 62 contracts: [GAO-14-694](https://www.gao.gov/products/GAO-14-694). One GAO testimony puts it at $848 million as of March 2014. The "6 enrolled" figure is a morning-after count from internal notes released by the House Oversight Committee, reported by [ABC News](https://abcnews.go.com/blogs/politics/2013/10/memo-reveals-only-6-people-signed-up-for-obamacare-on-first-day) and [Nextgov](https://www.nextgov.com/cio-briefing/2013/11/administration-memo-shows-six-enrollments-through-healthcaregov-day-1/73055/), not an end-of-day total. The 4.7 million visitors is the administration's figure.
 - Juicero: [Bloomberg](https://www.bloombergquint.com/technology/2017/09/01/startup-juicero-shutters-operations-and-plans-to-seek-a-buyer) reported the packs could be squeezed by hand; funding is reported as over $100 million, with some outlets saying about $120 million.
