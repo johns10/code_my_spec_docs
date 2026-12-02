@@ -26,6 +26,7 @@ metadata:
   series: The Anatomy of Agentic Coding Systems
   series_part: 4
   featured: false
+  updated: "2026-12-01T00:00:00Z"
 
 tags:
   - ai
@@ -41,886 +42,34 @@ tags:
 -->
 <!--
   the_harness_layer.html
-  Renders inside ContentController :article template, wrapped in `prose prose-lg max-w-none`.
-  CRO blocks use `not-prose` to escape Typography defaults.
-  Each visual-heavy block keeps its data-cro + data-design-needed attributes for traceability.
-  All article body text preserved verbatim from the source.
-
-  All custom utilities (.cro-*) are namespaced and scoped to inline class hooks so they
-  cannot affect anything outside this file. The Floki HtmlProcessor strips <script> but
-  preserves <style>, so this single <style> block is safe.
+  Renders inside the ContentController :article template, wrapped in `prose prose-lg max-w-none`.
+  Plain HTML only. The app's HtmlSanitizer strips <style>, <script> and style attributes,
+  so the callouts are tables and blockquotes that the prose styles already cover.
 -->
 
-<style>
-  /* ══════════════════════════════════════════════════════════════════════
-     The Harness Layer, CRO block styles
-     Tokens borrowed from app.css brand system (CodeMySpec brand_system v0.9).
-     All selectors namespaced .cro-*, no leakage outside this article.
-     ══════════════════════════════════════════════════════════════════════ */
-
-  /* Locally re-declare the brand tokens this article needs, in case the
-     content renders in any context where they aren't already present.
-     They mirror values in assets/css/app.css :root / @theme. */
-  .cro-hero,
-  .cro-evo,
-  .cro-mid,
-  .cro-pq,
-  .cro-stack,
-  .cro-tail {
-    --cro-red: #ff3838;
-    --cro-red-dim: rgba(255, 56, 56, 0.22);
-    --cro-red-soft: rgba(255, 56, 56, 0.1);
-    --cro-white: #f5f5f7;
-    --cro-text: #d4d4d8;
-    --cro-text-dim: #8a8a93;
-    --cro-text-mute: #53535a;
-    --cro-ink-1: #0a0a0c;
-    --cro-ink-2: #121215;
-    --cro-base-300: #121215;
-    --cro-fdisplay: "Space Mono", ui-monospace, monospace;
-    --cro-fmono: "JetBrains Mono", ui-monospace, monospace;
-    --cro-fbody: "IBM Plex Sans", system-ui, sans-serif;
-  }
-
-  /* Shared chamfer + signal-top + scanline (mirror app.css; these utilities
-     also exist globally but we redeclare so the article is portable). */
-  .cro-chamfer-md {
-    clip-path: polygon(
-      10px 0,
-      100% 0,
-      100% calc(100% - 10px),
-      calc(100% - 10px) 100%,
-      0 100%,
-      0 10px
-    );
-  }
-  .cro-chamfer-lg {
-    clip-path: polygon(
-      14px 0,
-      100% 0,
-      100% calc(100% - 14px),
-      calc(100% - 14px) 100%,
-      0 100%,
-      0 14px
-    );
-  }
-  .cro-signal-top {
-    position: relative;
-  }
-  .cro-signal-top::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 80px;
-    height: 2px;
-    background: var(--cro-red);
-    box-shadow: 0 0 12px var(--cro-red);
-    z-index: 2;
-  }
-
-  /* ─── HERO ─────────────────────────────────────────────────────────── */
-  .cro-hero {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--cro-base-300);
-    background: var(--cro-ink-1);
-    margin-bottom: 48px;
-  }
-  .cro-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.04) 0 1px,
-      transparent 1px 3px
-    );
-    mix-blend-mode: overlay;
-    z-index: 1;
-  }
-  .cro-hero > * {
-    position: relative;
-    z-index: 2;
-  }
-  .cro-hero .cro-hero-strip {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-family: var(--cro-fmono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cro-text-mute);
-    padding: 14px 24px;
-    border-bottom: 1px solid var(--cro-base-300);
-  }
-  .cro-hero .cro-hero-strip .cro-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--cro-red);
-    box-shadow: 0 0 10px var(--cro-red);
-    flex-shrink: 0;
-  }
-  .cro-hero .cro-hero-strip .cro-spacer {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--cro-base-300));
-  }
-  .cro-hero .cro-hero-body {
-    padding: 36px 28px 30px;
-  }
-  .cro-hero .cro-stat {
-    font-family: var(--cro-fdisplay);
-    font-weight: 700;
-    color: var(--cro-white);
-    display: grid;
-    gap: 18px;
-  }
-  .cro-hero .cro-stat-row {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: baseline;
-    gap: 18px;
-  }
-  .cro-hero .cro-stat-row + .cro-stat-row {
-    padding-top: 18px;
-    border-top: 1px dashed rgba(255, 56, 56, 0.22);
-  }
-  .cro-hero .cro-stat-num {
-    color: var(--cro-red);
-    text-shadow: 0 0 26px rgba(255, 56, 56, 0.45);
-    font-size: clamp(56px, 9.5vw, 108px);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-  }
-  .cro-hero .cro-stat-label {
-    font-family: var(--cro-fmono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cro-text-dim);
-    max-width: 16ch;
-    line-height: 1.4;
-    align-self: end;
-    padding-bottom: 6px;
-  }
-  @media (max-width: 520px) {
-    .cro-hero .cro-stat-row {
-      grid-template-columns: 1fr;
-      gap: 6px;
-    }
-    .cro-hero .cro-stat-label {
-      padding-bottom: 0;
-    }
-  }
-  .cro-hero .cro-hero-lede {
-    color: rgba(212, 212, 216, 0.78);
-    font-size: 17px;
-    line-height: 1.55;
-    max-width: 54ch;
-    margin: 24px 0 0;
-    font-family: var(--cro-fbody);
-  }
-  .cro-hero .cro-hero-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 18px;
-    margin-top: 28px;
-    padding-top: 24px;
-    border-top: 1px solid var(--cro-base-300);
-  }
-  .cro-hero .cro-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 22px;
-    border: 1.5px solid var(--cro-red);
-    background: var(--cro-red);
-    color: #000;
-    font-family: var(--cro-fmono);
-    font-weight: 600;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    text-decoration: none;
-    transition:
-      background 0.15s,
-      border-color 0.15s,
-      color 0.15s;
-    clip-path: polygon(
-      8px 0,
-      100% 0,
-      100% calc(100% - 8px),
-      calc(100% - 8px) 100%,
-      0 100%,
-      0 8px
-    );
-  }
-  .cro-hero .cro-btn:hover {
-    background: var(--cro-white);
-    border-color: var(--cro-white);
-  }
-  .cro-hero .cro-secondary {
-    font-family: var(--cro-fmono);
-    font-size: 13px;
-    color: rgba(212, 212, 216, 0.7);
-    text-decoration: none;
-    border-bottom: 1px dashed rgba(212, 212, 216, 0.3);
-    padding-bottom: 2px;
-    letter-spacing: 0.04em;
-    transition:
-      color 0.15s,
-      border-color 0.15s;
-  }
-  .cro-hero .cro-secondary:hover {
-    color: var(--cro-red);
-    border-bottom-color: var(--cro-red);
-  }
-  .cro-hero .cro-stat-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--cro-base-300);
-    border-top: 1px solid var(--cro-base-300);
-  }
-  .cro-hero .cro-stat-cell {
-    background: var(--cro-ink-1);
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .cro-hero .cro-stat-cell .cro-cell-num {
-    font-family: var(--cro-fdisplay);
-    font-weight: 700;
-    font-size: 22px;
-    color: var(--cro-white);
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .cro-hero .cro-stat-cell .cro-cell-num.cro-r {
-    color: var(--cro-red);
-  }
-  .cro-hero .cro-stat-cell .cro-cell-lbl {
-    font-family: var(--cro-fmono);
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--cro-text-mute);
-  }
-  @media (max-width: 640px) {
-    .cro-hero .cro-stat-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  /* ─── EVOLUTIONS, three columns, escalating ───────────────────────── */
-  .cro-evo {
-    display: grid;
-    grid-template-columns: 0.85fr 1fr 1.25fr;
-    gap: 1px;
-    background: var(--cro-base-300);
-    border: 1px solid var(--cro-base-300);
-    margin: 48px 0;
-  }
-  @media (max-width: 760px) {
-    .cro-evo {
-      grid-template-columns: 1fr;
-    }
-  }
-  .cro-evo .cro-evo-col {
-    background: var(--cro-ink-1);
-    padding: 24px 22px;
-    display: flex;
-    flex-direction: column;
-    min-height: 280px;
-    position: relative;
-  }
-  .cro-evo .cro-evo-col-3 {
-    background: linear-gradient(180deg, var(--cro-ink-1), #120809);
-  }
-  .cro-evo .cro-evo-col-3::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--cro-red);
-    box-shadow: 0 0 14px var(--cro-red);
-  }
-  .cro-evo .cro-evo-yr {
-    font-family: var(--cro-fmono);
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--cro-text-mute);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .cro-evo .cro-evo-col-3 .cro-evo-yr {
-    color: var(--cro-red);
-  }
-  .cro-evo .cro-evo-yr::before {
-    content: "";
-    width: 24px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.5;
-  }
-  .cro-evo .cro-evo-name {
-    font-family: var(--cro-fdisplay);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
-    color: var(--cro-white);
-    line-height: 1.05;
-    margin: 0;
-  }
-  .cro-evo .cro-evo-col-1 .cro-evo-name {
-    font-size: 18px;
-  }
-  .cro-evo .cro-evo-col-2 .cro-evo-name {
-    font-size: 22px;
-  }
-  .cro-evo .cro-evo-col-3 .cro-evo-name {
-    font-size: 30px;
-  }
-  .cro-evo .cro-evo-col-3 .cro-evo-name span {
-    color: var(--cro-red);
-  }
-  .cro-evo .cro-evo-verb {
-    font-family: var(--cro-fmono);
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    margin: 14px 0 12px;
-  }
-  .cro-evo .cro-evo-col-1 .cro-evo-verb {
-    color: var(--cro-text-mute);
-  }
-  .cro-evo .cro-evo-col-2 .cro-evo-verb {
-    color: var(--cro-text-dim);
-  }
-  .cro-evo .cro-evo-col-3 .cro-evo-verb {
-    color: var(--cro-red);
-  }
-  .cro-evo .cro-evo-verb::before {
-    content: "// ";
-    opacity: 0.6;
-  }
-  .cro-evo .cro-evo-body {
-    font-family: var(--cro-fbody);
-    font-size: 14px;
-    line-height: 1.6;
-    color: rgba(212, 212, 216, 0.72);
-    margin: 0;
-    flex: 1;
-  }
-  .cro-evo .cro-evo-col-3 .cro-evo-body {
-    color: rgba(212, 212, 216, 0.85);
-    font-size: 15px;
-  }
-  .cro-evo .cro-evo-foot {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--cro-base-300);
-    font-family: var(--cro-fmono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cro-text-mute);
-    display: flex;
-    justify-content: space-between;
-  }
-  .cro-evo .cro-evo-col-3 .cro-evo-foot {
-    border-top-color: rgba(255, 56, 56, 0.25);
-  }
-  .cro-evo .cro-evo-col-3 .cro-evo-foot .cro-x {
-    color: var(--cro-red);
-  }
-
-  /* ─── CTA-MID ─────────────────────────────────────────────────────── */
-  .cro-mid {
-    position: relative;
-    padding: 36px 32px;
-    border-top: 1px solid rgba(255, 56, 56, 0.3);
-    border-bottom: 1px solid rgba(255, 56, 56, 0.3);
-    background: linear-gradient(
-      180deg,
-      transparent,
-      rgba(255, 56, 56, 0.04),
-      transparent
-    );
-    margin: 48px 0;
-  }
-  .cro-mid::before,
-  .cro-mid::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 80px;
-    height: 2px;
-    background: var(--cro-red);
-    box-shadow: 0 0 12px var(--cro-red);
-  }
-  .cro-mid::before {
-    top: -1px;
-  }
-  .cro-mid::after {
-    bottom: -1px;
-  }
-  .cro-mid .cro-mid-term {
-    font-family: var(--cro-fmono);
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cro-text-mute);
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .cro-mid .cro-mid-term .cro-p {
-    color: var(--cro-red);
-  }
-  .cro-mid .cro-mid-h {
-    font-family: var(--cro-fdisplay);
-    font-weight: 700;
-    font-size: 30px;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--cro-white);
-    text-transform: uppercase;
-    margin: 0;
-  }
-  .cro-mid .cro-mid-h .cro-r {
-    color: var(--cro-red);
-  }
-  .cro-mid .cro-mid-sub {
-    font-family: var(--cro-fbody);
-    margin: 14px 0 0;
-    color: rgba(212, 212, 216, 0.7);
-    font-size: 15px;
-  }
-  .cro-mid .cro-mid-cta {
-    margin-top: 22px;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-  .cro-mid .cro-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 22px;
-    border: 1.5px solid var(--cro-red);
-    background: var(--cro-red);
-    color: #000;
-    font-family: var(--cro-fmono);
-    font-weight: 600;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    text-decoration: none;
-    transition:
-      background 0.15s,
-      border-color 0.15s,
-      color 0.15s;
-    clip-path: polygon(
-      8px 0,
-      100% 0,
-      100% calc(100% - 8px),
-      calc(100% - 8px) 100%,
-      0 100%,
-      0 8px
-    );
-  }
-  .cro-mid .cro-btn:hover {
-    background: var(--cro-white);
-    border-color: var(--cro-white);
-  }
-
-  /* ─── PULL QUOTE ──────────────────────────────────────────────────── */
-  .cro-pq {
-    padding: 24px 0 8px 28px;
-    border-left: 2px solid var(--cro-red);
-    position: relative;
-    margin: 40px 0;
-  }
-  .cro-pq::before {
-    content: "\201C";
-    position: absolute;
-    left: 14px;
-    top: -8px;
-    font-family: var(--cro-fdisplay);
-    font-size: 48px;
-    color: var(--cro-red);
-    opacity: 0.35;
-    line-height: 1;
-  }
-  .cro-pq .cro-pq-q {
-    font-family: var(--cro-fdisplay);
-    font-weight: 700;
-    font-size: 26px;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: var(--cro-white);
-    margin: 0;
-  }
-  .cro-pq .cro-pq-q .cro-r {
-    color: var(--cro-red);
-  }
-  .cro-pq .cro-pq-a {
-    font-family: var(--cro-fmono);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--cro-text-mute);
-    margin-top: 18px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .cro-pq .cro-pq-a::before {
-    content: "";
-    width: 20px;
-    height: 1px;
-    background: var(--cro-red);
-  }
-
-  /* ─── HARNESS STACK, fractal nested levels ──────────────────────── */
-  .cro-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 40px 0;
-  }
-  .cro-stack .cro-lvl {
-    position: relative;
-    background: var(--cro-ink-1);
-    border: 1px solid var(--cro-base-300);
-    border-left: 2px solid var(--cro-lvl-c, var(--cro-red));
-    padding: 18px 22px;
-    margin-left: var(--cro-lvl-i, 0);
-  }
-  .cro-stack .cro-lvl-0 {
-    --cro-lvl-c: #3a3a42;
-    --cro-lvl-i: 0;
-  }
-  .cro-stack .cro-lvl-1 {
-    --cro-lvl-c: #5a5a64;
-    --cro-lvl-i: 14px;
-  }
-  .cro-stack .cro-lvl-2 {
-    --cro-lvl-c: #8a1515;
-    --cro-lvl-i: 28px;
-  }
-  .cro-stack .cro-lvl-3 {
-    --cro-lvl-c: #cc2a2a;
-    --cro-lvl-i: 42px;
-  }
-  .cro-stack .cro-lvl-4 {
-    --cro-lvl-c: #ff3838;
-    --cro-lvl-i: 56px;
-    background:
-      linear-gradient(90deg, rgba(255, 56, 56, 0.04), transparent 60%),
-      var(--cro-ink-1);
-    box-shadow: 0 0 24px rgba(255, 56, 56, 0.1);
-  }
-  .cro-stack .cro-lvl-head {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .cro-stack .cro-lvl-num {
-    font-family: var(--cro-fmono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cro-lvl-c);
-    min-width: 64px;
-  }
-  .cro-stack .cro-lvl-ttl {
-    font-family: var(--cro-fdisplay);
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: -0.01em;
-    color: var(--cro-white);
-    text-transform: uppercase;
-  }
-  .cro-stack .cro-lvl-ttl em {
-    color: var(--cro-lvl-c);
-    font-style: normal;
-  }
-  .cro-stack .cro-lvl-4 .cro-lvl-ttl em {
-    color: var(--cro-red);
-  }
-  .cro-stack .cro-lvl-desc {
-    font-family: var(--cro-fmono);
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    color: rgba(212, 212, 216, 0.6);
-    margin-top: 8px;
-    line-height: 1.55;
-  }
-  .cro-stack .cro-lvl-ribbon {
-    position: absolute;
-    right: 14px;
-    top: 18px;
-    font-family: var(--cro-fmono);
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--cro-lvl-c);
-    opacity: 0.7;
-  }
-  @media (max-width: 560px) {
-    .cro-stack .cro-lvl {
-      margin-left: 0;
-    }
-    .cro-stack .cro-lvl-ribbon {
-      display: none;
-    }
-  }
-
-  /* ─── CTA-TAIL, full brand-zone treatment ─────────────────────── */
-  .cro-tail {
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(
-        circle at 75% 30%,
-        rgba(255, 56, 56, 0.12),
-        transparent 60%
-      ),
-      var(--cro-ink-1);
-    border: 1px solid rgba(255, 56, 56, 0.22);
-    margin: 48px 0;
-  }
-  .cro-tail::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.035) 0 1px,
-      transparent 1px 3px
-    );
-    mix-blend-mode: overlay;
-  }
-  .cro-tail .cro-tail-grid {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(rgba(255, 56, 56, 0.07) 1px, transparent 1px) 0 0 / 40px
-        40px,
-      linear-gradient(90deg, rgba(255, 56, 56, 0.07) 1px, transparent 1px) 0 0 /
-        40px 40px;
-    -webkit-mask-image: radial-gradient(
-      ellipse at center,
-      black 0%,
-      transparent 70%
-    );
-    mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
-    opacity: 0.6;
-  }
-  .cro-tail .cro-tail-inner {
-    position: relative;
-    z-index: 2;
-    padding: 36px 32px 32px;
-  }
-  .cro-tail .cro-tail-eyebrow {
-    font-family: var(--cro-fmono);
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--cro-red);
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .cro-tail .cro-tail-eyebrow::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--cro-red), transparent);
-    max-width: 200px;
-  }
-  .cro-tail .cro-tail-h {
-    font-family: var(--cro-fdisplay);
-    font-weight: 700;
-    font-size: 34px;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-    color: var(--cro-white);
-    margin: 0 0 18px;
-    max-width: 18ch;
-  }
-  .cro-tail .cro-tail-h .cro-r {
-    color: var(--cro-red);
-  }
-  .cro-tail .cro-tail-lede {
-    font-family: var(--cro-fbody);
-    color: rgba(212, 212, 216, 0.75);
-    max-width: 54ch;
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0 0 24px;
-  }
-  .cro-tail .cro-install {
-    background: rgba(0, 0, 0, 0.55);
-    border: 1px solid var(--cro-base-300);
-    margin-bottom: 22px;
-  }
-  .cro-tail .cro-install-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 11px 18px;
-    border-bottom: 1px solid var(--cro-base-300);
-    font-family: var(--cro-fmono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--cro-text-mute);
-  }
-  .cro-tail .cro-install-copy {
-    font-family: var(--cro-fmono);
-    font-size: 11px;
-    color: var(--cro-text-mute);
-    border: 1px solid var(--cro-base-300);
-    padding: 3px 10px;
-    letter-spacing: 0.04em;
-  }
-  .cro-tail .cro-install-lines {
-    padding: 14px 18px 16px;
-    font-family: var(--cro-fmono);
-    font-size: 13px;
-    line-height: 1.85;
-  }
-  .cro-tail .cro-install-ln {
-    display: flex;
-    gap: 10px;
-    padding: 1px 0;
-  }
-  .cro-tail .cro-install-ln .cro-p {
-    color: var(--cro-red);
-    user-select: none;
-    flex-shrink: 0;
-  }
-  .cro-tail .cro-install-ln .cro-c {
-    color: var(--cro-text);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    min-width: 0;
-    flex: 1;
-  }
-  .cro-tail .cro-tail-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    font-family: var(--cro-fmono);
-    font-size: 13px;
-  }
-  .cro-tail .cro-tail-links a {
-    color: var(--cro-text);
-    text-decoration: none;
-    border-bottom: 1px dashed rgba(212, 212, 216, 0.3);
-    padding-bottom: 2px;
-    transition:
-      color 0.15s,
-      border-color 0.15s;
-  }
-  .cro-tail .cro-tail-links a:hover {
-    color: var(--cro-red);
-    border-bottom-color: var(--cro-red);
-  }
-  @media (max-width: 640px) {
-    .cro-tail .cro-tail-h {
-      font-size: 26px;
-    }
-  }
-</style>
-
 <!-- ─────────────────────────── HERO STAT ─────────────────────────── -->
-<aside
-  class="not-prose"
-  data-cro="hero"
-  data-design-needed="Big-stat hero. Foreground: '1,000,000 lines · 0 written by hand · 5 months · 3 engineers'. Frame: brand zone (red/60). Primary CTA below stat: 'Install the plugin' → /product?utm_source=harness-layer-page&utm_medium=internal&utm_campaign=hero-cta. Optional secondary 'Read the methodology' → /methodology. Sits above the lede, replaces the muted intro feel."
->
-  <div class="cro-hero cro-signal-top cro-chamfer-lg">
-    <div class="cro-hero-strip">
-      <span class="cro-dot" aria-hidden="true"></span>
-      <span>openai · codex experiment</span>
-      <span class="cro-spacer"></span>
-      <span>2026-Q1</span>
-    </div>
-    <div class="cro-hero-body">
-      <div class="cro-stat">
-        <div class="cro-stat-row">
-          <span class="cro-stat-num">1,000,000</span>
-          <span class="cro-stat-label">lines<br />of production code</span>
-        </div>
-        <div class="cro-stat-row">
-          <span class="cro-stat-num">0</span>
-          <span class="cro-stat-label">written<br />by hand</span>
-        </div>
-      </div>
-      <p class="cro-hero-lede">
-        Three engineers. Five months. The model wasn't the unlock, the harness
-        was. This is what the wrapper around the model can do when you treat it
-        as the product.
-      </p>
-      <div class="cro-hero-ctas">
-        <a
-          href="/product?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=hero-cta"
-          data-event-label="cta-harness-hero"
-          class="cro-btn"
-        >
-          ▸ Install the plugin
-        </a>
-        <a
-          href="/methodology?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=hero-secondary"
-          class="cro-secondary"
-        >
-          Read the methodology →
-        </a>
-      </div>
-    </div>
-    <div class="cro-stat-grid">
-      <div class="cro-stat-cell">
-        <span class="cro-cell-num cro-r">3</span
-        ><span class="cro-cell-lbl">engineers</span>
-      </div>
-      <div class="cro-stat-cell">
-        <span class="cro-cell-num">5</span
-        ><span class="cro-cell-lbl">months</span>
-      </div>
-      <div class="cro-stat-cell">
-        <span class="cro-cell-num">3.5</span
-        ><span class="cro-cell-lbl">prs / day</span>
-      </div>
-      <div class="cro-stat-cell">
-        <span class="cro-cell-num">↑</span
-        ><span class="cro-cell-lbl">on team scale</span>
-      </div>
-    </div>
-  </div>
+<aside data-cro="hero">
+  <p>
+    <strong>1,000,000 lines of production code. 0 written by hand.</strong>
+  </p>
+  <p>
+    Three engineers. Five months. The model wasn't the unlock, the harness
+    was. This is what the wrapper around the model can do when you treat it
+    as the product.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Engineers</th><th>Months</th><th>PRs a day</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>3</td><td>5</td><td>3.5, rising with team scale</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <a href="/product?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=hero-cta" data-event-label="cta-harness-hero">Install the plugin</a>
+    or
+    <a href="/methodology?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=hero-secondary">read the methodology</a>.
+  </p>
 </aside>
 
 <!-- ─────────────────────────── LEDE ─────────────────────────── -->
@@ -1158,44 +307,32 @@ tags:
 </p>
 
 <!-- ─────────────────────── 3-EVOLUTIONS VISUAL ─────────────────────── -->
-<aside
-  class="not-prose"
-  data-cro="evolutions"
-  data-design-needed="Three-column visual showing the progression. Each column: year-range, name, principle verb, one-line definition, escalating intensity. Final column (harness) gets the red treatment. Suggested rhythm: small / medium / large in scale to communicate escalation. Could be CSS-grid with chamfered cards; could be a horizontal timeline with thickening hairlines. Designer's call. Replace the inline div stubs below."
->
-  <div class="cro-evo cro-chamfer-md">
-    <div class="cro-evo-col cro-evo-col-1">
-      <div class="cro-evo-yr">2022, 2024</div>
-      <h3 class="cro-evo-name">Prompt<br />engineering</h3>
-      <div class="cro-evo-verb">communicates</div>
-      <p class="cro-evo-body">
-        Models can ignore prompts. There's no enforcement, just hope.
-      </p>
-      <div class="cro-evo-foot"><span>01</span><span>suggestion</span></div>
-    </div>
-    <div class="cro-evo-col cro-evo-col-2">
-      <div class="cro-evo-yr">2025</div>
-      <h3 class="cro-evo-name">Context<br />engineering</h3>
-      <div class="cro-evo-verb">informs</div>
-      <p class="cro-evo-body">
-        What the model sees beats how you ask. But the model can still ignore
-        what you show it.
-      </p>
-      <div class="cro-evo-foot"><span>02</span><span>injection</span></div>
-    </div>
-    <div class="cro-evo-col cro-evo-col-3">
-      <div class="cro-evo-yr">2026</div>
-      <h3 class="cro-evo-name">Harness<br /><span>engineering.</span></h3>
-      <div class="cro-evo-verb">constrains</div>
-      <p class="cro-evo-body">
-        A linter doesn't ask the agent to follow architecture. It rejects code
-        that violates it. Deterministic.
-      </p>
-      <div class="cro-evo-foot">
-        <span>03</span><span class="cro-x">enforced</span>
-      </div>
-    </div>
-  </div>
+<aside data-cro="evolutions">
+  <table>
+    <thead>
+      <tr><th>When</th><th>Approach</th><th>What it does</th><th>Why it holds or fails</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2022, 2024</td>
+        <td><strong>Prompt engineering</strong></td>
+        <td>Communicates (a suggestion)</td>
+        <td>Models can ignore prompts. There's no enforcement, just hope.</td>
+      </tr>
+      <tr>
+        <td>2025</td>
+        <td><strong>Context engineering</strong></td>
+        <td>Informs (injection)</td>
+        <td>What the model sees beats how you ask. But the model can still ignore what you show it.</td>
+      </tr>
+      <tr>
+        <td>2026</td>
+        <td><strong>Harness engineering</strong></td>
+        <td>Constrains (enforced)</td>
+        <td>A linter doesn't ask the agent to follow architecture. It rejects code that violates it. Deterministic.</td>
+      </tr>
+    </tbody>
+  </table>
 </aside>
 
 <p>
@@ -1233,32 +370,14 @@ tags:
 </p>
 
 <!-- ─────────────────────────── MID CTA ─────────────────────────── -->
-<aside
-  class="not-prose"
-  data-cro="cta-mid"
-  data-design-needed="Inline mid-article CTA. Frame: brand-adjacent (some red, scanlines OK). Copy: 'Prompting is praying. Verification is a guarantee.' CTA: 'See how CodeMySpec enforces the harness for Phoenix' → /product?utm_source=harness-layer-page&utm_medium=internal&utm_campaign=cta-mid. Visual hook: terminal-style line + button, or just a strong typographic statement with a single-line CTA. Don't make it a full-bleed hero, it's mid-article punctuation, not interruption."
->
-  <div class="cro-mid">
-    <div class="cro-mid-term">
-      <span class="cro-p">▸</span><span>cta · mid_article</span>
-    </div>
-    <p class="cro-mid-h">
-      Prompting is praying.<br /><span class="cro-r"
-        >Verification is a guarantee.</span
-      >
-    </p>
-    <p class="cro-mid-sub">
+<aside data-cro="cta-mid">
+  <blockquote>
+    <p><strong>Prompting is praying. Verification is a guarantee.</strong></p>
+    <p>
       CodeMySpec is the harness, productized, for Phoenix.
+      <a href="/product?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=cta-mid" data-event-label="cta-harness-mid">See it on Phoenix</a>
     </p>
-    <div class="cro-mid-cta">
-      <a
-        href="/product?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=cta-mid"
-        data-event-label="cta-harness-mid"
-        class="cro-btn"
-        >▸ See it on Phoenix</a
-      >
-    </div>
-  </div>
+  </blockquote>
 </aside>
 
 <h2>Rules and constraints</h2>
@@ -1366,22 +485,13 @@ tags:
 </p>
 
 <!-- ─────────────────────────── PULL QUOTE ─────────────────────────── -->
-<aside
-  class="not-prose"
-  data-cro="pullquote"
-  data-design-needed="Pull quote, the load-bearing finding. Big serif/display treatment, attribution muted underneath. Visual frame: red hairline left-border or full chamfered card. The quote is the hook to land the next paragraph."
->
-  <blockquote class="cro-pq">
-    <p class="cro-pq-q">
+<aside data-cro="pullquote">
+  <blockquote>
+    <p>
       Agents take the path of least resistance.
-      <span class="cro-r"
-        >The verification standard you set is the verification standard you
-        get.</span
-      >
+      <strong>The verification standard you set is the verification standard you get.</strong>
     </p>
-    <footer class="cro-pq-a">
-      <span>anthropic · effective harnesses for long-running agents</span>
-    </footer>
+    <p><em>Anthropic, Effective harnesses for long-running agents</em></p>
   </blockquote>
 </aside>
 
@@ -1463,67 +573,19 @@ tags:
 </p>
 
 <!-- ─────────────────────────── HARNESS STACK ─────────────────────────── -->
-<aside
-  class="not-prose"
-  data-cro="stack"
-  data-design-needed="Vertical stack visual: Levels 0–4. Each level is a row showing the wrapper and what it adds. Suggested: hairline-bordered rows that nest visually (slight inset per level, or thickening left border). Show that each layer wraps the previous. Pre/code style is fine as a fallback, but a layered card stack would communicate the 'fractal' point more clearly. Replace the pre block below."
->
-  <div class="cro-stack">
-    <div class="cro-lvl cro-lvl-0">
-      <div class="cro-lvl-head">
-        <span class="cro-lvl-num">level_00</span
-        ><span class="cro-lvl-ttl"><em>Claude</em> · the raw model</span>
-      </div>
-      <div class="cro-lvl-desc">
-        Stateless. No tools. No memory. Pure text generation.
-      </div>
-      <span class="cro-lvl-ribbon">model</span>
-    </div>
-    <div class="cro-lvl cro-lvl-1">
-      <div class="cro-lvl-head">
-        <span class="cro-lvl-num">level_01</span
-        ><span class="cro-lvl-ttl"><em>Claude Code</em> wraps Claude</span>
-      </div>
-      <div class="cro-lvl-desc">
-        Adds agent loop, tool use, context management.
-      </div>
-      <span class="cro-lvl-ribbon">agent</span>
-    </div>
-    <div class="cro-lvl cro-lvl-2">
-      <div class="cro-lvl-head">
-        <span class="cro-lvl-num">level_02</span
-        ><span class="cro-lvl-ttl"
-          ><em>CLAUDE.md + hooks + MCP</em> wrap Claude Code</span
-        >
-      </div>
-      <div class="cro-lvl-desc">
-        Adds project rules, verification, external integrations.
-      </div>
-      <span class="cro-lvl-ribbon">project</span>
-    </div>
-    <div class="cro-lvl cro-lvl-3">
-      <div class="cro-lvl-head">
-        <span class="cro-lvl-num">level_03</span
-        ><span class="cro-lvl-ttl"
-          ><em>A platform</em> wraps the configured agent</span
-        >
-      </div>
-      <div class="cro-lvl-desc">
-        Adds specs, lifecycle orchestration, multi-phase verification.
-      </div>
-      <span class="cro-lvl-ribbon">platform</span>
-    </div>
-    <div class="cro-lvl cro-lvl-4">
-      <div class="cro-lvl-head">
-        <span class="cro-lvl-num">level_04</span
-        ><span class="cro-lvl-ttl"><em>CI/CD</em> wraps the platform</span>
-      </div>
-      <div class="cro-lvl-desc">
-        Adds deployment gates, integration tests, production monitoring.
-      </div>
-      <span class="cro-lvl-ribbon">production</span>
-    </div>
-  </div>
+<aside data-cro="stack">
+  <table>
+    <thead>
+      <tr><th>Level</th><th>What wraps what</th><th>What it adds</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0, model</td><td><strong>Claude</strong>, the raw model</td><td>Stateless. No tools. No memory. Pure text generation.</td></tr>
+      <tr><td>1, agent</td><td><strong>Claude Code</strong> wraps Claude</td><td>Adds agent loop, tool use, context management.</td></tr>
+      <tr><td>2, project</td><td><strong>CLAUDE.md + hooks + MCP</strong> wrap Claude Code</td><td>Adds project rules, verification, external integrations.</td></tr>
+      <tr><td>3, platform</td><td><strong>A platform</strong> wraps the configured agent</td><td>Adds specs, lifecycle orchestration, multi-phase verification.</td></tr>
+      <tr><td>4, production</td><td><strong>CI/CD</strong> wraps the platform</td><td>Adds deployment gates, integration tests, production monitoring.</td></tr>
+    </tbody>
+  </table>
 </aside>
 
 <p>
@@ -1622,55 +684,20 @@ tags:
 </p>
 
 <!-- ─────────────────────────── FINAL CTA ─────────────────────────── -->
-<aside
-  class="not-prose"
-  data-cro="cta-tail"
-  data-design-needed="End-of-article CTA stack. Highest-intent reader. Frame: brand zone (full red treatment, scanlines acceptable). Primary: install commands (mirror the homepage hero install block, '/plugin marketplace add Code-My-Spec/plugins' / '/plugin install codemyspec@codemyspec' with copy button). Secondary: 'Talk to John' (cal link via ExternalLinks.cal_john, design pass to wire), 'Read the methodology' → /methodology. Tertiary: link back to series index. Should feel like the homepage final-CTA section but compressed, this is the tail of an article, not a landing page."
->
-  <div class="cro-tail cro-signal-top cro-chamfer-lg">
-    <div class="cro-tail-grid" aria-hidden="true"></div>
-    <div class="cro-tail-inner">
-      <div class="cro-tail-eyebrow"><span>// install · level_03</span></div>
-      <h2 class="cro-tail-h">
-        Operate at Level 3.<br /><span class="cro-r">Install the harness.</span>
-      </h2>
-      <p class="cro-tail-lede">
-        CodeMySpec runs inside Claude Code as a plugin. Specs, tests, BDD, and
-        browser verification on a single requirement graph. Free during early
-        access. No token markup.
-      </p>
-      <div class="cro-install">
-        <div class="cro-install-strip">
-          <span>install · 2 commands</span>
-          <span class="cro-install-copy">[ copy ]</span>
-        </div>
-        <div class="cro-install-lines">
-          <div class="cro-install-ln">
-            <span class="cro-p">$</span
-            ><span class="cro-c"
-              >/plugin marketplace add Code-My-Spec/plugins</span
-            >
-          </div>
-          <div class="cro-install-ln">
-            <span class="cro-p">$</span
-            ><span class="cro-c">/plugin install codemyspec@codemyspec</span>
-          </div>
-        </div>
-      </div>
-      <div class="cro-tail-links">
-        <a
-          href="/product?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=cta-tail"
-          data-event-label="cta-harness-tail"
-          >See the product page →</a
-        >
-        <a
-          href="/methodology?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=cta-tail-methodology"
-          >Read the methodology →</a
-        >
-        <a href="/blog/the-agent-layer">← Back to the series</a>
-      </div>
-    </div>
-  </div>
+<aside data-cro="cta-tail">
+  <h2>Operate at Level 3. Install the harness.</h2>
+  <p>
+    CodeMySpec runs inside Claude Code as a plugin. Specs, tests, BDD, and
+    browser verification on a single requirement graph. Free to develop. No
+    token markup.
+  </p>
+  <pre><code>/plugin marketplace add Code-My-Spec/plugins
+/plugin install codemyspec@codemyspec</code></pre>
+  <p>
+    <a href="/product?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=cta-tail" data-event-label="cta-harness-tail">See the product page</a>,
+    <a href="/methodology?utm_source=harness-layer-page&amp;utm_medium=internal&amp;utm_campaign=cta-tail-methodology">read the methodology</a>, or go
+    <a href="/blog/the-agent-layer">back to the series</a>.
+  </p>
 </aside>
 
 <hr />
