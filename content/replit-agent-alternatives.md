@@ -124,7 +124,7 @@ On cost, CodeMySpec is bring-your-own agent, model, and keys, with no token mark
 Now the limits, because this is not a fit for everyone:
 
 - It is Elixir and Phoenix only. If you need React, Next, or general web output, this is disqualifying and you should pick one of the builders above.
-- It requires a coding agent (Claude Code is the flagship, with Codex and Google Antigravity plugins too) plus MCP servers behind OAuth plus a local harness, and the custom-domain email feature needs DNS setup. Replit, Lovable, v0, and Bolt are zero-setup and in-browser. CodeMySpec is the opposite of one-click.
+- The start is zero setup: a free [Preview](/preview) runs in your browser, on your own coding agent. Replit, Lovable, v0, and Bolt are zero setup in the browser too, but that is where it stays, and it is always going to be basic. CodeMySpec has a real path to turn the Preview into a real application with a server. That path is where the setup is: we host it for $100 a month per project, or you run the harness on your own machine, and custom-domain email needs DNS setup.
 - It is more process, not less. The mandatory spec and QA gates are friction on purpose. That is a benefit when you are graduating a broken prototype, and a cost when you only want a fast demo.
 
 So CodeMySpec is not a drop-in Replit replacement for a non-technical builder. It is the graduation option for someone already at the wall: a prototype breaking on real customers, an owner willing to use Claude Code or bring an engineer, and a need for the app to be real, owned, and verified before it ships. If that is not you, one of the builders above is your answer, and that is a fine place to land.

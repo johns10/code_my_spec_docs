@@ -37,7 +37,9 @@ tags:
 
 # Getting Started
 
-Get a Phoenix project running on CodeMySpec in about 10 minutes.
+New to CodeMySpec? [Sign up](https://www.codemyspec.com/users/register) and use the [Preview](/preview). It runs in your browser, with nothing to install.
+
+This guide is the engineer path: get a Phoenix project running on CodeMySpec on your own machine in about 10 minutes.
 
 ## Prerequisites
 
@@ -52,7 +54,7 @@ Follow **[/install](/install)**. It is the canonical, per-platform source for bo
 
 In short, there are two pieces:
 
-1. **The server.** The desktop app (download for macOS or Windows from [/install](/install), free account required) runs it for you. Prefer a terminal? A local `cms` process that hosts the tools. On macOS, `brew install Code-My-Spec/tap/codemyspec` then `brew services start codemyspec`. On Windows, the `cms-setup-x64.msi` from the [latest release](https://github.com/Code-My-Spec/plugins/releases). It runs in the background on `localhost:4003` and restarts on boot.
+1. **The server.** A local `cms` process that hosts the tools. On macOS, `brew install Code-My-Spec/tap/codemyspec` then `brew services start codemyspec`. On Windows, the `cms-setup-x64.msi` from the [latest release](https://github.com/Code-My-Spec/plugins/releases). It runs in the background on `localhost:4003` and restarts on boot.
 2. **The plugin.** In Claude Code: `/plugin marketplace add Code-My-Spec/plugins` then `/plugin install codemyspec@codemyspec`. Codex and Antigravity have their own plugin commands, listed on the install page. Other agents skip the plugin and connect to the MCP server directly.
 
 The server hosts the admin UI, the MCP server, the skill suite, and the hooks wired into your agent's lifecycle.
