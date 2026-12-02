@@ -101,7 +101,7 @@ A quick note on the lock-in spectrum, best to worst on owning your code: v0 and 
 
 Every tool above is optimized for the first 80 percent: get a working prototype fast. They are collectively weak at the same wall, taking that prototype to real, paying customers. The recurring failure modes are specific: data loss, security holes shipped silently, runaway credit cost, and a codebase that degrades until you rebuild it. None of the builders has a verification step that proves the running app does what it is supposed to do.
 
-[CodeMySpec](/developers) is built for the reader who has already hit that wall and wants to stop patching a prototype and start running a real app. It is not another point-and-click builder. What it does differently:
+[CodeMySpec](/developers) is built for the reader who has already hit that wall and wants to [stop patching a prototype and start running a real app](/vibe-coding-rebuild). It is not another point-and-click builder. What it does differently:
 
 - **A mandatory verification gate.** CodeMySpec walks a graph of stories, components, and requirements, and each component must pass a chain that ends in passing BDD specs and a completed QA step. The BDD gate is mandatory, not a configurable knob. A QA agent then boots the real app, drives a live browser, takes screenshots, and files issues by severity. Unit tests pass, the BDD specs pass, and then the QA agent clicks the button and finds the bug anyway. No builder above runs the live app to confirm the spec held.
 - **You own a real, deployable app.** The output is a full Phoenix and Elixir stack you own and deploy: auth, an Ecto database, LiveView UI, contexts, and background workers. No closed SDK, no frontend-only export.
