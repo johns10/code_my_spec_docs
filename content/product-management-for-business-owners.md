@@ -36,7 +36,7 @@ tags:
 
 <figure>
 <video controls playsinline preload="none" width="1920" height="1080" poster="https://images.codemyspec.com/pm-full-course-poster.jpg" style="width:100%;height:auto;aspect-ratio:16/9;background:#191813">
-<source src="https://images.codemyspec.com/pm-full-course.mp4" type="video/mp4">
+<source src="https://images.codemyspec.com/pm-full-course.mp4" type="video/mp4" />
 Your browser cannot play this video.
 </video>
 <figcaption>The full course, 28 minutes.</figcaption>
