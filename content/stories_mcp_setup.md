@@ -6,7 +6,7 @@
 # Required fields
 slug: stories-mcp-setup
 type: documentation
-title: Add the Stories MCP Server - Setup Guide
+title: "Connect Your Chat to CodeMySpec"
 
 # Publishing control
 protected: false
@@ -14,15 +14,16 @@ publish_at: "2026-04-20T00:00:00Z"
 expires_at: null
 
 # SEO Metadata
-meta_title: Stories MCP Setup - Claude Code, Desktop, Cursor
-meta_description: Connect your chat client to CodeMySpec's remote MCP server with OAuth. Interview user stories and review them without installing anything locally.
-og_title: Add the Stories MCP Server - Setup Guide
-og_description: Connect your AI client to CodeMySpec's remote MCP server. Claude Code, Claude Desktop, and Cursor instructions included.
+meta_title: "Connect Your Chat to CodeMySpec: Claude, Cursor, Codex"
+meta_description: Add the CodeMySpec server to Claude, Cursor or Codex with one URL. Sign in with your browser, say what you want built, and the team takes it from there.
+og_title: "Connect Your Chat to CodeMySpec"
+og_description: One URL for Claude Code, Claude Desktop, Cursor and Codex. Sign in with your browser and say what you want built.
 og_image: null
 
 metadata:
   template: tutorial
   category: Getting Started
+  updated: "2026-12-04T00:00:00Z"
 
 # Tags
 tags:
@@ -36,23 +37,22 @@ tags:
   - tutorial
 ---
 
-# Add the CodeMySpec MCP Server
+# Connect your chat to CodeMySpec
 
-Point your MCP client at CodeMySpec's remote server and start drafting user stories with AI, with nothing installed on your machine.
+Point your chat at CodeMySpec's server and say what you want built, with nothing installed on your machine.
 
 ## What this gives you
 
-The remote MCP server is a hosted Model Context Protocol endpoint. Once connected, your AI client can:
+Once connected, your chat is how you talk to the team that builds your app. From the chat you can:
 
-- Interview you about features and write user stories
-- Review existing stories for quality and completeness
-- Manage acceptance criteria, tags, epics, and personas
-- Triage incoming issues
-- Look at your project's architecture and requirements
+- Start a project and watch its Prototype run in your browser
+- Be interviewed about what you want, and answer the team's questions
+- Ask what is running, what landed and what is waiting on you
+- Report a problem and have it recorded as an issue
+- Deploy to an environment and see how the deploy went
+- Read your project's mail and leave a draft reply
 
-It's the lightweight path. Story, architecture, and issue work doesn't need a local server. Running code, tests, and `mix spex` does, because that happens on your machine or on a dev box.
-
-For the full loop (executable BDD specs, code, QA), follow the [getting started guide](/documentation/getting-started) and install the local server and plugin instead.
+Planning, questions and the Prototype need nothing on your machine. Having the team write and test code on your own computer needs the loop: follow the [getting started guide](/documentation/getting-started).
 
 ## Prerequisites
 
@@ -112,26 +112,31 @@ Restart Cursor and open Settings, then MCP, to confirm the server is connected.
 
 ## How the tools are exposed
 
-The server keeps its tool list short on purpose. A few tools are direct, such as `get_next_requirement`, `start_task`, `evaluate_task`, and `sync_project`. Everything else, including the story tools, is reached through two code-mode tools:
+The server keeps its tool list short on purpose. A few tools are direct:
 
-- `tool_docs` returns the arguments for a named tool
-- `run_script` runs a short Lua script that calls one or more tools
+- `start_here` explains what the connection is and who does the work
+- `health` says whether a team is connected for your project
+- `ask_manager` passes your request to the project manager and brings back its replies
+- `wait_for_questions` and `answer_questions` carry the team's questions and your answers
 
-Your client does this for you. You ask in plain language. See [progressive tool disclosure](/blog/progressive-disclosure) for why.
+Everything else is reached through two more:
+
+- `tool_docs` lists the project tools and the arguments each one takes
+- `run_script` runs a short script that calls one or more of them
+
+Your chat does this for you. You ask in plain language. See [progressive tool disclosure](/blog/progressive-disclosure) for why.
 
 ## First use
 
-In your AI client, ask naturally:
+Say what you want:
 
-> "I want to add a feature where logged-in drivers can log their fill-ups. Help me turn that into user stories."
+> "I need to track my jobs and send the invoices."
 
-The client calls `start_story_interview` and the AI walks you through a PM-style conversation, producing well-formed stories. Acceptance criteria come later, in a Three Amigos session (`start_three_amigos_session`).
+With no project yet, your chat sets up your account and project and the Prototype starts. Then the team interviews you. See [answer the team's questions](/documentation/the-teams-questions).
 
-To review what's already in your project:
+To find out where things stand:
 
-> "Review my project's user stories for quality."
-
-This triggers `start_story_review`.
+> "What is running?"
 
 ## Picking an account or project
 
