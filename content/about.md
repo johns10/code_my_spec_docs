@@ -7,8 +7,8 @@ protected: false
 publish_at: 2026-04-04T00:00:00Z
 expires_at: null
 
-meta_title: "About CodeMySpec: Build, Sell, and Support Software with AI"
-meta_description: Built by John Davenport. 15 years in enterprise systems, now building the AI harnesses that let one person build, sell, and support real software.
+meta_title: "About CodeMySpec and the Developer Who Built It"
+meta_description: Built by John Davenport. 15 years in enterprise systems, now building a software engineering company for your AI agents to work at.
 og_title: About CodeMySpec
 og_description: The story behind CodeMySpec and the developer who built it.
 og_image: null
@@ -25,9 +25,11 @@ tags:
 
 ## What CodeMySpec Does
 
-CodeMySpec is a set of AI harnesses that help one person build, sell, and support real software. You steer, the model does the labor, and the harness keeps the work honest.
+CodeMySpec is a software engineering company for your AI agents to work at. A business owner and an engineer can run it together, or either one alone, to ship complex, reliable software.
 
-The build harness replaces unstructured prompting with a requirement graph that runs from user stories and architecture, through executable BDD specifications (run with `mix spex`), to implementation and live application QA. Every feature traces from a user story through testable acceptance criteria to verified, shipped code, and the BDD specs are the mandatory gate. The content harness gets your site and marketing live, often before the app exists. And once your software is running, the hosted Operate and Grow layer carries the email, live chat, and content your customers actually touch.
+You say what you need, and a first version runs in your browser in about five minutes. Then a team of agents builds it properly: a product manager interviews you, QA writes a failing test for each thing you agreed on, coders make the tests pass, reviewers read every change, and nothing lands until the checks and CI are green. You approve what it built from screenshots of each journey through your app.
+
+Once your software is running, the hosted side carries it: development, test and production servers, email on your domain, support chat and content publishing.
 
 ## Who Built It
 
@@ -48,7 +50,7 @@ Both products informed the methodology behind CodeMySpec: the realization that c
 - **Frameworks**: Phoenix, LiveView, OTP
 - **AI/LLM**: Claude Code, MCP protocol, agentic workflows, BDD spec generation
 - **Architecture**: Bounded contexts, dependency graphs, component-based design
-- **Testing**: Executable BDD specs (Spex), ExUnit, browser automation QA
+- **Testing**: Executable BDD specs, ExUnit, browser automation QA
 
 ## The MetricFlow Case Study
 
