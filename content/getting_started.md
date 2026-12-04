@@ -70,12 +70,14 @@ Do this when you want the app built and tested piece by piece. A loop runs on yo
 
 ```
 brew install code-my-spec/tap/codemyspec
-workflow init
+workflow init --server https://codemyspec.com --project YOUR-PROJECT-ID
 workflow sign-in
 brew services start codemyspec
 ```
 
-The easiest way is to ask Claude: "Set up CodeMySpec on this machine." It gives you each command for your project, one at a time, and checks that the loop is connected when you are done.
+Run them in your project's folder. The second line needs your project's id, and `workflow sign-in` only works once that line has run.
+
+The easiest way is to ask Claude: "Set up CodeMySpec on this machine." It gives you each command with your project filled in, one at a time, and checks that the loop is connected when you are done.
 
 ### Install the plugin
 
