@@ -13,10 +13,10 @@ publish_at: "2025-10-28T00:00:00Z"
 expires_at: null  # ISO 8601 datetime or null for never expires
 
 # SEO Metadata
-meta_title: "Getting Started with CodeMySpec: Project Setup Guide"
-meta_description: Set up a Phoenix project on CodeMySpec in about 10 minutes. Install the server and plugin, sign in, and start the requirement loop.
+meta_title: "Getting Started with CodeMySpec"
+meta_description: Add CodeMySpec to Claude and watch your app run in your browser in about five minutes. Then put the build team on your own machine.
 og_title: Getting Started with CodeMySpec
-og_description: Learn how to set up a new Phoenix project with CodeMySpec for AI-driven development
+og_description: From adding the connector to a running app, then the build team on your own machine.
 og_image: null  # URL to Open Graph image
 
 # Additional metadata (custom key-value pairs)
@@ -25,6 +25,7 @@ metadata:
   author: CodeMySpec Team
   category: Getting Started
   featured: true
+  updated: "2026-12-04T00:00:00Z"
 
 # Tags (optional, list of tag names)
 tags:
@@ -37,106 +38,76 @@ tags:
 
 # Getting Started
 
-New to CodeMySpec? [Sign up](https://www.codemyspec.com/users/register) and use the [Preview](/preview). It runs in your browser, with nothing to install.
+Getting started takes two steps, and the second is optional. First you add CodeMySpec to Claude and your app runs in your browser. Later, when you want it built properly, you put the build team on your own machine.
 
-This guide is the engineer path: get a Phoenix project running on CodeMySpec on your own machine in about 10 minutes.
+Both are free. You pay your own AI provider for what your AI uses, and nothing to us until you want [hosting](/pricing).
 
-## Prerequisites
+## 1. Start in your browser
 
-- macOS (Apple Silicon) or Windows (x64)
-- A Phoenix project: Elixir 1.18+, Phoenix 1.8+, PostgreSQL
-- A coding agent: Claude Code and Codex are fully supported through plugins, and Antigravity has a plugin too. Any other agent (Cursor, Aider, Gemini CLI, Copilot, and so on) connects through the MCP server
-- A [CodeMySpec account](https://www.codemyspec.com/users/register)
+Nothing to install.
 
-## 1. Install
+1. Add CodeMySpec to Claude. Use the **Connect Claude** button on the [home page](/), or add the server yourself from the [connect page](/connect). It works in Claude.ai, Claude Desktop, Claude Code, Cursor and Codex.
+2. Sign in when the browser window opens. You paste no API key.
+3. Tell Claude what you want to build, in a sentence or two.
 
-Follow **[/install](/install)**. It is the canonical, per-platform source for both pieces and it carries the copy buttons.
+Claude sets up your account and your project, and your app starts. This is the [Prototype](/prototype): a real application with its own database, running in your browser tab. It is ready about two minutes after your project is named.
 
-In short, there are two pieces:
+While it starts, the team interviews you. It asks who the app is for, what it should do and what it should look like. Claude puts each question to you with a recommended answer, and gives you a link to the page where your answers are kept.
 
-1. **The server.** A local `cms` process that hosts the tools. On macOS, `brew install Code-My-Spec/tap/codemyspec` then `brew services start codemyspec`. On Windows, the `cms-setup-x64.msi` from the [latest release](https://github.com/Code-My-Spec/plugins/releases). It runs in the background on `localhost:4003` and restarts on boot.
-2. **The plugin.** In Claude Code: `/plugin marketplace add Code-My-Spec/plugins` then `/plugin install codemyspec@codemyspec`. Codex and Antigravity have their own plugin commands, listed on the install page. Other agents skip the plugin and connect to the MCP server directly.
+The Prototype has the limits of a browser. Your data stays on your device, one person uses it at a time, and it cannot send email or connect to other services.
 
-The server hosts the admin UI, the MCP server, the skill suite, and the hooks wired into your agent's lifecycle.
+## 2. Put the team on your machine
 
-## 2. Sign in
+Do this when you want the app built and tested piece by piece. A loop runs on your machine. In it, a project manager takes what you ask for and hands it to agents that write the code, review it, test it and land it.
 
-Inside your agent, with your Phoenix project as `$PWD`:
+### What you need
 
-```
-/codemyspec:init auth
-```
+- A Mac with Apple silicon. Windows is not supported yet.
+- [Claude Code](https://claude.com/claude-code), installed and signed in. Run `claude` once to sign in.
+- The CodeMySpec account and project from step 1.
 
-The skill checks whether you are already authenticated, then opens a sign-in URL in your browser. OAuth PKCE runs against the CodeMySpec server and the token is stored locally. You only do this once (tokens refresh automatically).
-
-Without a token, the MCP tools can't reach your project and report an authentication error.
-
-On Codex, run the `init` skill from `/skills`. On Antigravity, run `/init auth`.
-
-## 3. Initialize the project
-
-Still inside Claude Code:
+### Install the loop
 
 ```
-/codemyspec:init
+brew install code-my-spec/tap/codemyspec
+workflow init
+workflow sign-in
+brew services start codemyspec
 ```
 
-This walks the agent through the 3-step pre-project checklist:
+The easiest way is to ask Claude: "Set up CodeMySpec on this machine." It gives you each command for your project, one at a time, and checks that the loop is connected when you are done.
 
-1. **Auth**: confirms you completed step 2
-2. **Phoenix project**: `mix.exs`, `lib/`, and `config/` exist in `$PWD`
-3. **CLI config**: links this directory to a CodeMySpec project
+### Install the plugin
 
-Each step is idempotent. The skill re-evaluates on every call and only inlines prompts for unfinished steps. Re-run until every step checks off. You can watch the same checklist in the web app at `https://www.codemyspec.com/app/projects/:project_id/init`.
-
-## 4. Tell the agent to use `get_next_requirement`
-
-Now the main development loop takes over. Say:
-
-> Use the `get_next_requirement` tool.
-
-The tool is self-driving. It inspects the project state and returns the right prompt for whatever comes next:
-
-- **Project-level setup incomplete**: runs the `ProjectSetup` checklist (dependencies, compilers, `mix spex` configuration, test boundaries, `AGENTS.md`, rules, Credo checks, `CLAUDE.md`) and inlines the prompt for every unfinished step.
-- **Setup done**: offers the next unsatisfied requirement. The agent calls `start_task`, does the work, and the stop hook auto-evaluates.
-
-Every time the agent looks lost, the answer is the same: `get_next_requirement`. The main development loop is:
+In Claude Code:
 
 ```
-get_next_requirement, start_task, (do the work), evaluate_task, repeat
+/plugin marketplace add Code-My-Spec/plugins
+/plugin install codemyspec@codemyspec
 ```
 
-The requirement graph computes what to work on next. Executable BDD specs, the ones you run with `mix spex`, sit at the center: they define what each story must do, and the code and tests exist to satisfy them. Follow the task prompts. They include file paths, templates, and the rules for the component type. `AGENTS.md` (installed during setup) has the full workflow reference.
+Codex and Antigravity have plugins too, and both are early. The commands are on the [install page](/install).
 
-## The web app
+Restart Claude Code in your project folder and sign in when it asks.
 
-The CodeMySpec web app at `https://www.codemyspec.com/app/projects/:project_id/...` shows the same state the agent sees:
+### Ask for something
 
-- **Init checklist** at `/init`, the 3-step pre-setup checklist (Auth, Phoenix project, CLI config) with per-step prompts you can copy into your agent. Same data `get_next_requirement` walks the agent through, rendered for humans.
-- Requirements graph at `/requirements/graph`
-- Architecture dependency graph at `/architecture`
-- Stories, epics, personas, issues, QA, and the knowledge browser
+Say what you want in your own words. Claude asks questions until it can describe what done looks like, then passes the work to the project manager. Work takes minutes, not seconds.
 
-Useful when you want to see what the agent sees without asking it.
+Ask "what is running?" at any time. Claude tells you what landed, what stopped and what is waiting on you.
 
-## Just want story interviews in chat?
+The agents run on your machine. When it is off or asleep, nothing is built.
 
-If you only want to interview stories with AI, add the remote CodeMySpec MCP server to your MCP client. See [MCP setup](/documentation/stories-mcp-setup).
+## 3. When other people need in
+
+The app in your browser is yours alone. When a partner, an employee or a customer needs to use it, it moves to a server. A shared dev server is $25 a month. A hosted project, with test and production environments and automatic testing on every change, is $100 a month. See [pricing](/pricing).
 
 ## Troubleshooting
 
-**Server not running.** The `cms` server runs as a background service, so check it directly:
+**Claude says no loop is connected.** The service is not running or not signed in. Run `brew services restart codemyspec`, then `workflow sign-in`.
 
-```bash
-curl http://localhost:4003/health
-```
+**Nothing is being built.** Check that your machine is awake and that `claude` runs in a terminal. The loop uses the Claude Code you installed.
 
-On macOS, restart it with `brew services restart codemyspec`. If the port is already taken, something else is on 4003; stop that first.
+**You want to see what the loop is doing.** It writes a log at `$(brew --prefix)/var/log/codemyspec.log`.
 
-**Authentication error.** Run `/codemyspec:init auth` and complete sign-in before calling any MCP tool.
-
-**macOS blocks the app or binary.** The installers aren't code signed yet. Open System Settings, then Privacy and Security, and choose Open Anyway. On Windows, choose More info, then Run anyway at the SmartScreen prompt.
-
-**Auth token expired.** Run `/codemyspec:init auth` again.
-
-**Install questions.** [/install](/install) is the canonical source for per-platform steps and stays current with the shipped release.
+**The sign-in window does not open.** Remove the CodeMySpec server in your client's settings, add it again, and try once more.
