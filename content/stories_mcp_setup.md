@@ -77,7 +77,7 @@ One command:
 claude mcp add --transport http codemyspec https://codemyspec.com/mcp/harness
 ```
 
-Then start Claude Code in any directory and ask it to draft a story. The first tool call triggers the OAuth flow.
+Then start Claude Code in any directory and say what you want built. The first tool call triggers the OAuth flow.
 
 To remove it later:
 

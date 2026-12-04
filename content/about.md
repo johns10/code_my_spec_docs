@@ -60,7 +60,7 @@ The case study documents both the successes and the failures honestly, including
 
 ## Open Source
 
-CodeMySpec's development process and methodology are documented publicly. The MetricFlow case study repository is available on [GitHub](https://github.com/Code-My-Spec/metric_flow).
+The loop that runs the team on your machine is open source: [Code-My-Spec/workflow](https://github.com/Code-My-Spec/workflow), Apache-2.0. The MetricFlow case study repository is also public on [GitHub](https://github.com/Code-My-Spec/metric_flow).
 
 ## Connect
 
