@@ -111,7 +111,7 @@ Here are the seven tools on the dimensions that actually separate them.
 | **BMAD-METHOD** | Complex builds, paper trail | Process-gated (handoffs) | None built-in | None (BYO model) | Free, MIT |
 | **Agent OS** | Standards on existing code | Advisory only | None | None (Claude Code-tuned) | Free, MIT |
 | **Tessl** | Watching spec-as-source | n/a (pre-product) | n/a | Platform/registry | Closed beta |
-| **CodeMySpec** | Phoenix/Elixir, enforced QA | **Mandatory BDD gate** | **Live browser QA + tests** | None (BYO keys; Claude Code, Codex, Antigravity plugins, MCP for the rest) | Build free; Operate & Grow $100/mo per user |
+| **CodeMySpec** | Phoenix/Elixir, enforced QA | **Mandatory BDD gate** | **Live browser QA + tests** | None (BYO keys; Claude Code, Codex, Antigravity plugins, MCP for the rest) | Build free; hosting $100/mo per project |
 
 Read the two middle columns top to bottom and the category's whole story shows up: almost everything is "none" on enforcement and verification. That is the gap worth understanding before you pick, and it is the thesis behind [what a spec actually is](/blog/what-is-a-spec): a spec that nothing enforces is documentation, and documentation drifts.
 

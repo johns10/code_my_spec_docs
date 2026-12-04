@@ -102,7 +102,7 @@ CodeMySpec inverts that. The behavior spec is the gate, and a live-app QA pass o
 | **Agent lock-in** | None (20+ agents, no API key, no MCP) | None (BYO model/keys; plugins for Claude Code, Codex, Antigravity; MCP for the rest) |
 | **Stack awareness** | Stack-neutral, structurally generic | Phoenix/Elixir-native |
 | **Primary job** | Brownfield change tracking (delta-led) | Spec-quality-led build across the lifecycle |
-| **Pricing** | Free, MIT, v1.4.1 (Jun 2026) [![GitHub stars](https://img.shields.io/github/stars/Fission-AI/OpenSpec?style=flat&label=stars&color=e25515)](https://github.com/Fission-AI/OpenSpec) | Build is free (includes the content engine). Operate & Grow is $100/mo per user. |
+| **Pricing** | Free, MIT, v1.4.1 (Jun 2026) [![GitHub stars](https://img.shields.io/github/stars/Fission-AI/OpenSpec?style=flat&label=stars&color=e25515)](https://github.com/Fission-AI/OpenSpec) | Build is free (includes the content engine). Hosting is $100/mo per project. |
 
 ## Where Each Wins
 

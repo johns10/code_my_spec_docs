@@ -121,7 +121,7 @@ If you see specs as a feature of an agent, Kiro is the better-integrated answer.
 | **MCP integration** | Consumer (uses MCP servers) | Producer (serves specs via MCP) |
 | **Verification** | Agent Hooks (auto-run tests on save/commit) | Executable BDD gate plus live browser QA |
 | **Enterprise** | AWS GovCloud, IAM, pursuing FedRAMP High, AWS Transform for migrations | Not a focus |
-| **Pricing** | $20/mo; Opus 4.7 experimental at 2.2x credit multiplier | Build is free (includes the content engine). Operate & Grow is $100/mo per user. |
+| **Pricing** | $20/mo; Opus 4.7 experimental at 2.2x credit multiplier | Build is free (includes the content engine). Hosting is $100/mo per project. |
 | **Maturity** | Preview (buggy, slow, but shipping) | Younger and smaller, still evolving |
 
 ## Where Each Approach Wins

@@ -122,7 +122,7 @@ In CodeMySpec, the **rules and standards layer is subordinate to a mandatory BDD
 | Verification | None | Live browser QA + generated tests |
 | Stack | Stack-neutral, framework-agnostic | Phoenix/Elixir-native |
 | Agent lock-in | None (Claude Code optimized; degrades elsewhere) | None (BYO keys; plugins for Claude Code, Codex, Antigravity); no token markup |
-| Pricing | Free, MIT (+ paid workshops) | Build free; Operate & Grow $100/mo per user |
+| Pricing | Free, MIT (+ paid workshops) | Build free; hosting $100/mo per project |
 
 The fair framing is not "CMS does standards better." Agent OS's Discover is a strong capability that CMS does not foreground, and the two share the bring-your-own-key, no-markup, repo-resident philosophy. These are **different jobs.** Agent OS is a standards-injection layer that makes your agent write more like you. CodeMySpec is a spec-gated, full-lifecycle harness that makes a behavioral spec mandatory and verifies the result against it. If you want to learn how the gated-spec model works in practice, [CodeMySpec](/developers) is built around exactly that contract. Agent OS injects standards and hopes the agent follows them; CMS makes the spec the gate.
 

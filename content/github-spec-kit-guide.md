@@ -145,7 +145,7 @@ Most SDD tools, Spec Kit included, are spec-first scaffolding: they generate a s
 | Spec authority over time | Drifts after first generation | Durable protocol on a requirement graph |
 | Stack | Stack-neutral, language-agnostic | Phoenix/Elixir-native |
 | Agent / model | BYO-agent (30+); BYO-model implied | BYO keys, no token markup; plugins for Claude Code, Codex, Antigravity |
-| Pricing | Free, MIT | Build free; Operate & Grow $100/mo per user |
+| Pricing | Free, MIT | Build free; hosting $100/mo per project |
 
 The honest contrast comes down to three things. First, **enforcement vs convention**: Spec Kit's specs are documents the agent should follow; CodeMySpec makes BDD specs a gate the work has to pass. Second, **verification**: Spec Kit has none, so you are trusting that prose produced conforming code. CodeMySpec's QA subagent boots the real app, drives a real browser, screenshots, and files issues with severity: unit tests pass, BDD specs pass, then the QA agent clicks the button and finds the bug anyway. Third, **depth vs breadth**: Spec Kit is stack-neutral and broad; CodeMySpec runs deep for Elixir and Phoenix, with contexts, LiveView, Ecto, and OTP as first-class concerns.
 

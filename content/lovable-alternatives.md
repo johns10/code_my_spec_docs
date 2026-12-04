@@ -13,7 +13,7 @@ expires_at: null
 
 # SEO Metadata
 meta_title: "Lovable Alternatives (2026): Ranked by Who They Fit"
-meta_description: "Lovable alternatives ranked by who they fit: Bolt, v0, Replit Agent, Base44, Bubble. Plus the security and ownership reasons people switch, cited."
+meta_description: "Lovable alternatives ranked by who they fit: Bolt, v0, Replit Agent, Base44, Bubble, and a free one that runs on your own AI agent. Why people switch, cited."
 og_title: "Lovable Alternatives (2026)"
 og_description: "A fair, ranked guide to Lovable alternatives by who they fit, plus the security and ownership reasons people leave, cited soberly."
 og_image: null
@@ -23,6 +23,7 @@ metadata:
   author: John Davenport
   category: AI Development
   featured: false
+  updated: "2026-12-01T00:00:00Z"
 
 tags:
   - ai
@@ -49,7 +50,7 @@ So why does anyone look for an alternative? Three reasons recur, and they get lo
 | Replit Agent | Best hosting, real dev environment | Yes, ZIP or GitHub push | Effort-based pricing, unpredictable cost | Prod-DB deletion incident |
 | Base44 | Fastest zero-config hosted MVP | Frontend only, backend closed | Credit plans, export behind paid tier | Backend in base44-sdk, no self-host; complexity ceiling |
 | Bubble | Non-technical, mature visual platform | No source-code export, ever | Workload-Unit, past $1,000/mo at scale | Total lock-in, rebuild to leave |
-| CodeMySpec | Already breaking on real customers | Yes, owned Phoenix app | BYO keys, no token markup | None: the exit ramp, not another platform |
+| CodeMySpec | A free start on your own agent, then a real app | Yes, owned Phoenix app | Free to develop, hosting $100/mo per project | The free Preview has no server |
 
 ## Why people look for a Lovable alternative
 
@@ -97,6 +98,14 @@ The honest cost is total lock-in. No source-code export exists, ever. To leave B
 
 A quick note on the lock-in spectrum, best to worst on owning your code: v0 and Lovable are strongest (code in your repo), Bolt and Replit are good, Base44 is frontend-only, and Bubble exports nothing at all.
 
+### If you do not want to pay for a builder at all: the CodeMySpec Preview
+
+This one is mine, so weigh it accordingly. It is for the person who doesn't want to pay for Lovable and would rather use their own agent. It is free to develop forever on your agent: you bring Claude or whichever one you already use, and your AI provider bills you directly.
+
+Your agent starts by asking you questions: who you are building this for, what you want it to do, and what you want it to look like. It comes up with a basic plan, then starts building, and the app runs in your own browser. Once you have named your account and your project, the Preview is ready in about two minutes.
+
+The limits are the limits of running in a browser. There is no server, so your data stays on your device and nobody else can sign in. It can't write integrations, and it can't do heavy processing. When you hit that wall, you can host with us for $100 a month per project, or run the harness on your own machine, which is also free. Pick it if you already pay for an AI and want to find out whether your idea works before you pay anyone for hosting. [See how the Preview works](/preview).
+
 ## When the answer is not another builder: graduating to CodeMySpec
 
 Every tool above is optimized for the first 80 percent: get a working prototype fast. They are collectively weak at the same wall, taking that prototype to real, paying customers. The recurring failure modes are specific: data loss, security holes shipped silently, runaway credit cost, and a codebase that degrades until you rebuild it. None of the builders has a verification step that proves the running app does what it is supposed to do.
@@ -107,7 +116,7 @@ Every tool above is optimized for the first 80 percent: get a working prototype 
 - **You own a real, deployable app.** The output is a full Phoenix and Elixir stack you own and deploy: auth, an Ecto database, LiveView UI, contexts, and background workers. No closed SDK, no frontend-only export.
 - **Bring your own agent, model, and keys, with no token markup.** It runs inside your own coding agent (Claude Code first) with your keys, so there is no per-token resale meter. That directly answers the credit-burn complaint that dominates builder sentiment.
 
-The threshold, stated plainly: CodeMySpec is the opposite of one-click. It is delivered as a plugin for Claude Code (with Codex and Google Antigravity plugins too) plus MCP servers behind OAuth and a local harness, and it is Elixir and Phoenix only. Building is free, and running your software live is $100 a month per user. It is more process by design, not less. What that threshold is not is a technical one. The people running it hardest today are not engineers, and the verification step is the reason it holds up for them: you do not have to be able to read the code to trust a QA agent that opens the app and reports what broke. If you want to describe an app and ship it from a browser this afternoon, one of the tools above is your answer, and you should use it. CodeMySpec is for the person who needs the app to be real, owned, and verifiable, and will trade a setup afternoon to get there. The same argument, applied to the build loop itself, lives in [spec-driven development](/blog/spec-driven-development).
+The threshold, stated plainly: the start is zero setup. A free [Preview](/preview) runs in your browser, on your own coding agent (Claude Code, with Codex and Google Antigravity plugins too). The tools above are zero setup in the browser too, but that is where it stays, and it is always going to be basic. CodeMySpec has a real path to turn the Preview into a real application with a server, and that path is where the setup is: we host it for $100 a month per project, or you run the harness on your own machine. It is Elixir and Phoenix only. It is more process by design, not less. What that threshold is not is a technical one. The people running it hardest today are not engineers, and the verification step is the reason it holds up for them: you do not have to be able to read the code to trust a QA agent that opens the app and reports what broke. If you want to describe an app and put it online for other people from a browser this afternoon, one of the tools above is your answer, and you should use it. CodeMySpec is for the person who needs the app to be real, owned, and verifiable, and will trade a setup afternoon to get there. The same argument, applied to the build loop itself, lives in [spec-driven development](/blog/spec-driven-development).
 
 ## How to pick
 
@@ -116,6 +125,7 @@ The threshold, stated plainly: CodeMySpec is the opposite of one-click. It is de
 - Want the best hosting and a real dev environment alongside the agent: **Replit Agent**.
 - Want the fastest zero-config hosted MVP and accept platform lock-in: **Base44**.
 - Non-technical, want a mature visual platform and never plan to touch code: **Bubble**.
+- Already pay for an AI and do not want another subscription: **the CodeMySpec Preview**, free on your own agent.
 - Already breaking on real customers, willing to use a coding agent like Claude Code, and you want a real owned app with a verification gate: **CodeMySpec** (Elixir and Phoenix only).
 
 ## Related Articles

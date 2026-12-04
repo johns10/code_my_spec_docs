@@ -115,7 +115,7 @@ That difference cascades into everything else.
 | Stack | Generic / language-agnostic | Phoenix-native |
 | Verification | Multi-agent QA review of stories | Mandatory BDD gate + live browser QA on the running app |
 | Weight | Heavyweight: 6-7 personas, high token spend, weeks to learn | Lighter: one harness drives your agent, you steer |
-| Pricing | Free, MIT, BYO model | Build free; Operate & Grow $100/mo per user; BYO keys |
+| Pricing | Free, MIT, BYO model | Build free; hosting $100/mo per project; BYO keys |
 
 BMAD bundles roles, handoffs, and stories into a method. [CodeMySpec](/developers) does the opposite: it isolates the spec as an executable, BDD-grounded contract and stays out of the agent's way. The specs run with `mix spex`, tests are ExUnit, and the harness drives Claude Code today, with Codex and Google Antigravity plugins too. Bring your own keys. We don't arbitrage tokens.
 

@@ -123,7 +123,7 @@ As a shipped product, the honest assessment is "truest vision, least-proven exec
 | **Distribution** | Registry-centric, centralized hub plus governance | Repo-native; specs live with the code, no central registry |
 | **Agent and model** | Agent-agnostic layer above Claude Code/Cursor/Copilot/Gemini | BYO keys, no token markup; plugins for Claude Code, Codex, Antigravity |
 | **Language focus** | Vision: language-agnostic. Reality: JavaScript/TS | Phoenix and Elixir-native |
-| **Maturity** | $125M-funded; flagship engine closed beta ~9 months; mid-pivot to agent enablement | Focused niche product, shipping in its niche (Build free, $100 a month per user to operate) |
+| **Maturity** | $125M-funded; flagship engine closed beta ~9 months; mid-pivot to agent enablement | Focused niche product, shipping in its niche (Build free, $100 a month per project to operate) |
 
 The verification difference is the one I care about most. Tessl's thesis leans on "tests from the spec" to keep regenerated code correct, but that machinery is still beta. CodeMySpec already runs a QA agent that boots the real app, drives a real browser, takes screenshots, and files issues by severity. Unit tests pass, BDD specs pass, and then the agent clicks the button and finds the bug anyway. Prompting is praying. Verification is a guarantee.
 
